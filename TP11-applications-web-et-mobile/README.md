@@ -94,13 +94,15 @@ Codes HTTP : `200` (OK), `401` (cle absente/invalide), `422` (donnees hors borne
 | 1 | Mme Benali | Verdict, `0.8899`, version, reference | `Fraude probable`, `0.8899`, `modele 1.0.0`, ref. | [Mobile Web](captures/09_mobile_etat3_benali.png) / [Android](captures/15_emulator_android_benali.png) |
 | 2 | `montant = -5` | `Donnees saisies invalides.` | `Donnees saisies invalides.` | [Capture](captures/10_mobile_etat4_montant_negatif.png) |
 | 3 | Mauvaise cle (`cle-perdue`) | `Application non autorisee.` | `Application non autorisee.` | [Capture](captures/11_mobile_test3_mauvaise_cle.png) |
-| 4 | API / conteneur arrete | `Pas de connexion` / `Service indisponible` | Mobile + Django conformes | [Mobile](captures/13_mobile_test4_api_arretee.png) / [Django](captures/07_django_api_arretee.png) |
-| 5 | API muette (`muet.py`) | `Le service ne repond pas, reessayez.` | Spinner actif puis timeout exact | [Chargement](captures/12a_mobile_etat2_chargement.png) / [Timeout](captures/12b_mobile_test5_api_muette.png) |
+| 4 | API / conteneur arrete | `Pas de connexion` / `Service indisponible` | Mobile + Django conformes | [Mobile](captures/13_mobile_test4_api_arretee.png) / [Android](captures/relance/android_test4_api_arretee.png) / [Django](captures/07_django_api_arretee.png) |
+| 5 | API muette (`muet.py`) | `Le service ne repond pas, reessayez.` | Spinner actif puis timeout exact | [Chargement](captures/12a_mobile_etat2_chargement.png) / [Timeout](captures/12b_mobile_test5_api_muette.png) / [Android](captures/relance/android_test5_api_muette.png) |
 | 6 | Sans CORS (web 8081) | `Pas de connexion au service.` | CORS bloque en console + message propre | [Capture](captures/14_mobile_test6_sans_cors.png) |
 | 7 | Django `montant = -5` | Refuse, 0 ligne dans les logs API | Formulaire bloque (`>= 0.01`), 0 appel | [Capture](captures/05_django_montant_negatif.png) |
 | 8 | Mode avion (Android) | `Pas de connexion au service.` | `Pas de connexion au service.` | [Capture](captures/16_emulator_android_mode_avion.png) |
 
-Les captures des tests 4 et 6 sont identiques : l'application affiche le meme message dans les deux cas. La difference se lit dans la console du navigateur (`ERR_CONNECTION_REFUSED` contre `blocked by CORS policy`) et dans le journal de l'API : voir [tests_4_et_6_relance.txt](preuves/tests_4_et_6_relance.txt).
+Test 5 sur Android : la relance du 23/12/2026 affichait d'abord `Pas de connexion au service.`, car l'erreur d'annulation n'y porte pas le nom `AbortError`. `service.js` teste maintenant `controle.signal.aborted`, et le bon message s'affiche aussi sur Android.
+
+Les captures des tests 4 et 6 dans le navigateur sont identiques : l'application affiche le meme message dans les deux cas. La difference se lit dans la console du navigateur (`ERR_CONNECTION_REFUSED` contre `blocked by CORS policy`) et dans le journal de l'API : voir [tests_4_et_6_relance.txt](preuves/tests_4_et_6_relance.txt).
 
 La reference `id_requete` est generee a chaque appel : elle differe donc d'une execution a l'autre entre le bilan et les captures.
 
@@ -172,6 +174,12 @@ Journal complet : [docker_logs_relance.txt](preuves/docker_logs_relance.txt). Le
 ![Montant -5](captures/relance/android_montant_negatif.png)
 
 ![Mode avion](captures/relance/android_mode_avion.png)
+
+![Test 4, API arretee](captures/relance/android_test4_api_arretee.png)
+
+![Test 5, attente](captures/relance/android_test5_chargement.png)
+
+![Test 5, API muette](captures/relance/android_test5_api_muette.png)
 
 ---
 

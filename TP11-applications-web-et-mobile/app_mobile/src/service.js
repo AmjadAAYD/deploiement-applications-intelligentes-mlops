@@ -19,7 +19,7 @@ export async function predire(api, transaction, delaiMs = 8000) {
       signal: controle.signal,
     });
   } catch (e) {
-    throw new ErreurService(e.name === 'AbortError'
+    throw new ErreurService(controle.signal.aborted // e.name differe sur Android
       ? 'Le service ne repond pas, reessayez.' : 'Pas de connexion au service.');
   } finally {
     clearTimeout(minuteur);
