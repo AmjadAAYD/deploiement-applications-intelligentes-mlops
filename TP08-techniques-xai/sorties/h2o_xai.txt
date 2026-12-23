@@ -1,0 +1,43 @@
+﻿Checking whether there is an H2O instance running at http://127.0.0.1:54321. connected.
+--------------------------  -----------------------------
+H2O_cluster_uptime:         37 secs
+H2O_cluster_timezone:       Africa/Casablanca
+H2O_data_parsing_timezone:  UTC
+H2O_cluster_version:        3.46.0.12
+H2O_cluster_version_age:    2 months and 25 days
+H2O_cluster_name:           amjad
+H2O_cluster_total_nodes:    1
+H2O_cluster_free_memory:    7.805 Gb
+H2O_cluster_total_cores:    32
+H2O_cluster_allowed_cores:  32
+H2O_cluster_status:         locked, healthy
+H2O_connection_url:         http://127.0.0.1:54321
+H2O_connection_proxy:       {"http": null, "https": null}
+H2O_internal_security:      False
+Python_version:             3.12.10 final
+H2O_telemetry_server:       disabled
+H2O_telemetry_client:       disabled
+--------------------------  -----------------------------
+
++------------------------------------------------------------------+
+| You are running the community edition of H2O-3 OSS.              |
+|                                                                  |
+| For commercial use, H2O-3 Secure is now recommended.             |
+| This includes production support, CVE fixes, multi-node scaling, |
+| model artifact extraction, and more.                             |
+| See h2o.ai/h2o-3/oss-vs-secure for additional details.           |
+| Contact enterprise@h2o.ai to upgrade.                            |
++------------------------------------------------------------------+
+Parse progress: |████████████████████████████████████████████████████████████████| (done) 100%
+Parse progress: |████████████████████████████████████████████████████████████████| (done) 100%
+AutoML progress: |
+18:19:40.155: AutoML: XGBoost is not available; skipping it.
+
+███████████████████████████████████████████████████████████████| (done) 100%
+Traceback (most recent call last):
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\src\h2o_xai.py", line 14, in <module>
+    print('modele explique :', xgb.model_id)
+                               ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'model_id'
+Closing connection _sid_b5d4 at exit
+H2O session _sid_b5d4 closed.

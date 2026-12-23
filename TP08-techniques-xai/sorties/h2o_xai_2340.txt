@@ -1,0 +1,51 @@
+﻿Checking whether there is an H2O instance running at http://127.0.0.1:54321. connected.
+--------------------------  -----------------------------
+H2O_cluster_uptime:         2 mins 17 secs
+H2O_cluster_timezone:       Africa/Casablanca
+H2O_data_parsing_timezone:  UTC
+H2O_cluster_version:        3.46.0.12
+H2O_cluster_version_age:    2 months and 25 days
+H2O_cluster_name:           amjad
+H2O_cluster_total_nodes:    1
+H2O_cluster_free_memory:    7.777 Gb
+H2O_cluster_total_cores:    32
+H2O_cluster_allowed_cores:  32
+H2O_cluster_status:         locked, healthy
+H2O_connection_url:         http://127.0.0.1:54321
+H2O_connection_proxy:       {"http": null, "https": null}
+H2O_internal_security:      False
+Python_version:             3.12.10 final
+H2O_telemetry_server:       disabled
+H2O_telemetry_client:       disabled
+--------------------------  -----------------------------
++------------------------------------------------------------------+
+| You are running the community edition of H2O-3 OSS.              |
+|                                                                  |
+| For commercial use, H2O-3 Secure is now recommended.             |
+| This includes production support, CVE fixes, multi-node scaling, |
+| model artifact extraction, and more.                             |
+| See h2o.ai/h2o-3/oss-vs-secure for additional details.           |
+| Contact enterprise@h2o.ai to upgrade.                            |
++------------------------------------------------------------------+
+18:21:18.958: AutoML: XGBoost is not available; skipping it.
+XGBoost indisponible sous Windows -> remplacement par le meilleur GBM H2O
+modele explique : GBM_1_AutoML_3_20261105_182118
+  variable  scaled_importance
+   montant              1.000
+  freq_24h              0.399
+anciennete              0.340
+      nuit              0.279
+C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+System.Management.Automation.RemoteException
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+System.Management.Automation.RemoteException
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+Mme Benali (log-cote) : {'montant': 4.407, 'anciennete': 1.327, 'freq_24h': -0.128, 'nuit': 3.648, 'BiasTerm': -5.846}
+P(fraude) = 0.968
+C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+System.Management.Automation.RemoteException
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+graphique ecrit
+Closing connection _sid_9253 at exit
+H2O session _sid_9253 closed.

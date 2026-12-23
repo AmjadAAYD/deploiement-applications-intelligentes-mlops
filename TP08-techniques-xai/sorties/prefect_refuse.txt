@@ -1,0 +1,109 @@
+﻿17:23:43.441 | INFO    | Flow run 'spirited-rattlesnake' - Beginning flow run 'spirited-rattlesnake' for flow 'controle-explicabilite'
+17:23:43.458 | INFO    | Flow run 'spirited-rattlesnake' - View at http://127.0.0.1:4200/runs/flow-run/ce285fbb-c8e1-4a86-8dcf-02f542059ece
+17:23:45.750 | INFO    | Task run 'expliquer-1bc' - Finished in state Completed()
+17:23:45.759 | INFO    | Task run 'controler-f56' - importances : statut_enquete 0.754, montant 0.285, nuit 0.056, anciennete 0.046, freq_24h 0.045
+17:23:45.761 | ERROR   | Task run 'controler-f56' - Task run failed with exception: ValueError("variables non autorisees : ['statut_enquete']")
+Traceback (most recent call last):
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\src\flow_xai.py", line 19, in controler
+    raise ValueError(f'variables non autorisees : {sorted(interdites)}')
+ValueError: variables non autorisees : ['statut_enquete']
+17:23:45.812 | ERROR   | Task run 'controler-f56' - Finished in state Failed("Task run encountered an exception ValueError: variables non autorisees : ['statut_enquete']")
+17:23:45.917 | ERROR   | Flow run 'spirited-rattlesnake' - Encountered exception during execution: ValueError("variables non autorisees : ['statut_enquete']")
+Traceback (most recent call last):
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1330, in run_context
+    yield self
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2111, in run_flow_sync
+    engine.call_flow_fn()
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1350, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\src\flow_xai.py", line 26, in controle
+    controler(expliquer(modele, donnees))
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+           ^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1932, in run_task
+    return run_task_sync(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1702, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 622, in result
+    raise self._raised
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\src\flow_xai.py", line 19, in controler
+    raise ValueError(f'variables non autorisees : {sorted(interdites)}')
+ValueError: variables non autorisees : ['statut_enquete']
+17:23:45.993 | INFO    | Flow run 'spirited-rattlesnake' - Finished in state Failed("Flow run encountered an exception: ValueError: variables non autorisees : ['statut_enquete']")
+Traceback (most recent call last):
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\src\flow_xai.py", line 28, in <module>
+    controle(*sys.argv[1:])
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\flows.py", line 1887, in __call__
+    return run_flow(
+           ^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2268, in run_flow
+    ret_val = run_flow_sync(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2113, in run_flow_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 788, in result
+    raise self._raised
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1330, in run_context
+    yield self
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2111, in run_flow_sync
+    engine.call_flow_fn()
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1350, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\src\flow_xai.py", line 26, in controle
+    controler(expliquer(modele, donnees))
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+           ^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1932, in run_task
+    return run_task_sync(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1702, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 622, in result
+    raise self._raised
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\src\flow_xai.py", line 19, in controler
+    raise ValueError(f'variables non autorisees : {sorted(interdites)}')
+ValueError: variables non autorisees : ['statut_enquete']

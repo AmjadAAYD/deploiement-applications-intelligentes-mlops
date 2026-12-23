@@ -1,0 +1,7 @@
+﻿17:23:31.211 | INFO    | Flow run 'accomplished-perch' - Beginning flow run 'accomplished-perch' for flow 'controle-explicabilite'
+17:23:31.230 | INFO    | Flow run 'accomplished-perch' - View at http://127.0.0.1:4200/runs/flow-run/02eed336-2cfd-47af-bc03-437c6fafcf35
+17:23:33.592 | INFO    | Task run 'expliquer-b34' - Finished in state Completed()
+17:23:33.607 | INFO    | Task run 'controler-f57' - importances : montant 0.586, freq_24h 0.283, anciennete 0.264, nuit 0.194
+17:23:33.610 | INFO    | Task run 'controler-f57' - explications plausibles : montant en tete (44%)
+17:23:33.615 | INFO    | Task run 'controler-f57' - Finished in state Completed()
+17:23:33.695 | INFO    | Flow run 'accomplished-perch' - Finished in state Completed()

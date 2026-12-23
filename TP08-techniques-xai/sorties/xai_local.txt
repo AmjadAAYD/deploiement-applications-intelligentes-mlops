@@ -1,0 +1,7 @@
+﻿moyenne du modele : 0.1153
+nuit        +0.2977
+montant     +0.1666
+anciennete  +0.0863
+freq_24h    +0.0078
+somme               : 0.6738
+prediction          : 0.6738

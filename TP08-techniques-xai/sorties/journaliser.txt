@@ -1,0 +1,4 @@
+﻿2026/11/05 17:18:34 INFO mlflow.tracking.fluent: Experiment with name 'tp8-explicabilite' does not exist. Creating a new experiment.
+🏃 View run xai-foret-v1 at: http://127.0.0.1:5000/#/experiments/3/runs/be14a5ed0bbb48e0adaf2065dbecad02
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/3
+explications et fiche modele journalisees
