@@ -43,15 +43,17 @@ TP02-pipeline-mlops-simple/
 │   ├── evaluer.py                      # Calcul F1/precision/rappel + matrice
 │   ├── mesurer.py                      # Mesure taille (Mo) et latence mediane (ms)
 │   ├── seuil_cout.py                   # Optimisation du seuil de cout metier (Defi 2)
-│   └── valider.py                      # Validation des donnees
+│   └── valider.py                      # Validation des donnees (Defi 3), premiere etape de pipeline.py
 ├── reports/                            # Metriques JSON et figures (confusion, cout)
 ├── captures/                           # Captures MLflow (parent/enfants, refus, registre, defis)
+│   └── relance/                        # Pipeline a 4 etapes et validation (23/12/2026)
 └── Compte_Rendu_TP02_Amjad_AAYD.pdf    # Compte rendu complet (22 pages, 23 preuves)
 ```
 
 Commandes d'execution :
 
 ```powershell
+python -m pip install -r requirements.txt
 mlflow run . --env-manager local --experiment-name tp2-pipeline
 python pipeline_defi.py amjad-local
 python src/seuil_cout.py
@@ -102,6 +104,16 @@ Prix operationnel de cette economie : l'equipe fraude doit traiter 234 alertes a
 ### Demonstration du garde-fou (modele refuse a profondeur 2, F1 = 0,2013)
 
 ![Refus automatique du modele](captures/02-refus.jpg)
+
+Relance du 23/12/2026 avec `valider` en tete du pipeline (Defi 3), F1 = 0,8659 comme pendant le TP :
+
+- `valider.py` controle les colonnes, les valeurs manquantes, les montants, `nuit`, `freq_24h` et le taux de fraude (bornes dans `params.yaml`).
+- Sur le fichier abime de l'enonce, il trouve les 25 valeurs manquantes, les 40 montants negatifs et les valeurs de `nuit` interdites.
+- Le code de sortie 1 arrete `pipeline.py` avant la preparation : aucun modele n'est entraine sur ces donnees.
+
+![Pipeline a quatre etapes : valider, preparer, entrainer, evaluer](captures/relance/pipeline_quatre_etapes.png)
+
+![Fichier sain accepte, fichier corrompu refuse avec le code 1](captures/relance/valider_donnees.png)
 
 ### Registre MLflow (versions acceptees uniquement) et Defi 1 retenu
 

@@ -7,7 +7,7 @@ mlflow.set_experiment('tp2-pipeline')
 
 with mlflow.start_run(run_name='pipeline'):
 
-    for etape in ['preparer', 'entrainer', 'evaluer']:
+    for etape in ['valider', 'preparer', 'entrainer', 'evaluer']:
         with mlflow.start_run(run_name=etape, nested=True):
             subprocess.run(['python', f'src/{etape}.py'], check=True)
 
