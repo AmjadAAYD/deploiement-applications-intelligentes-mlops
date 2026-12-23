@@ -20,6 +20,7 @@ Ce TP applique l'ensemble des techniques XAI du cours au modele de detection de 
 
 ```text
 TP08-techniques-xai/
+├── requirements.txt
 ├── MODEL_CARD.md                       # Fiche modele complete (usage, limites, equite)
 ├── src/                                # 14 scripts Python (xai_commun, importance, pdp,
 │                                       # local, global, lime, contrefactuel, fuite, lisibles,

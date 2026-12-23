@@ -25,6 +25,7 @@ TP07-automatiser-workflows-mlops/
 ├── src/                                # preparer, entrainer, evaluer (scripts du TP 04)
 ├── data/transactions.csv               # Donnees v2 lues par le pipeline
 ├── dvc.yaml                            # Pipeline DVC appele par rejouer_pipeline
+├── requirements.txt
 ├── params.yaml                         # Parametres et seuil_f1 = 0.82
 ├── nodered/
 │   └── flows.json                      # Export JSON versionne des deux flux Node-RED
@@ -41,7 +42,7 @@ TP07-automatiser-workflows-mlops/
 Lancer le workflow seul, depuis ce dossier :
 
 ```powershell
-pip install "prefect>=3.9" "dvc>=3.60" scikit-learn pandas joblib pyyaml matplotlib
+python -m pip install -r requirements.txt
 python flow_mlops.py
 ```
 
