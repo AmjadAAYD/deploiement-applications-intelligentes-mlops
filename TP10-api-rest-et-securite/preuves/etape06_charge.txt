@@ -1,0 +1,4 @@
+﻿PS ...tp10-api> python tests/charge.py http://localhost:8000/v1/predict 200 1
+200 requetes, 1 clients : 28 req/s, mediane 28.3 ms, p95 51.1 ms
+PS ...tp10-api> python tests/charge.py http://localhost:8001/v1/predict 200 1
+200 requetes, 1 clients : 9 req/s, mediane 111.2 ms, p95 135.8 ms
