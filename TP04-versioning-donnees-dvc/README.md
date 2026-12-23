@@ -24,6 +24,7 @@ Ce TP met les donnees et le pipeline d'entrainement du projet de detection de fr
 TP04-versioning-donnees-dvc/
 ├── dvc.yaml                            # Definition du pipeline (deps, params, outs, metrics)
 ├── dvc.lock                            # Empreintes figees de la derniere execution
+├── requirements.txt
 ├── params.yaml                         # Parametres de preparation, entrainement et validation
 ├── .dvcignore
 ├── data/
