@@ -10,7 +10,7 @@
 
 Ce TP deploie un cycle AutoML complet en local avec des outils open source, sans compte cloud :
 
-1. Demarrer la plateforme **H2O-3 (3.46.0.12, Java 17.0.20)** et son interface web **H2O Flow** (`http://127.0.0.1:54321`), lancer une recherche AutoML reproductible (`max_models=10`, `seed=42`, Deep Learning exclu), explorer le leaderboard et l'importance des variables, puis enregistrer le leader (`StackedEnsemble_AllModels`) dans MLflow (`fraude-h2o@production`) et le servir en HTTP.
+1. Demarrer la plateforme **H2O-3 (3.46.0.12, Java 17.0.20)** et son interface web **H2O Flow** (`http://127.0.0.1:54321`), lancer une recherche AutoML bornee (`max_models=10`, `seed=42`, Deep Learning exclu), explorer le leaderboard et l'importance des variables, puis enregistrer le leader (`StackedEnsemble_AllModels`) dans MLflow (`fraude-h2o@production`) et le servir en HTTP.
 2. Reproduire la meme chaine avec **FLAML (2.7.0, 25 essais, graine 42)**, serialiser l'estimateur Python autonome avec `cloudpickle` (`fraude-flaml@production`) et mesurer la latence HTTP sur 50 appels apres chauffe.
 3. Provoquer une **panne controlee** en arretant le serveur H2O pour observer la difference d'architecture entre un wrapper dependant d'un serveur Java (HTTP 400 `H2OKeyNotFoundArgumentException`) et un modele Python autonome (HTTP 200 maintenu).
 
@@ -89,7 +89,7 @@ Meme modele et meme classement en tete, mais le F1 d'H2O bouge de 0,001 : la gra
 
 ### H2O Flow : configuration AutoML, liste des 12 modeles et importance des variables (`GBM_1`)
 
-![Configuration AutoML dans H2O Flow](captures/01_h2o_flow_automl_config.png)
+![Formulaire Run AutoML de H2O Flow (la recherche est lancee par h2o_automl.py)](captures/01_h2o_flow_automl_config.png)
 
 ![Classement getModels des 12 modeles H2O](captures/02_h2o_flow_getmodels_leaderboard.png)
 
@@ -115,7 +115,7 @@ Meme modele et meme classement en tete, mais le F1 d'H2O bouge de 0,001 : la gra
    Un Stacked Ensemble combine les predictions de plusieurs modeles de base (GBM, DRF, GLM, XRT) via un meta-modele. La decision finale dependant de cette superposition, l'importance globale d'un modele simple ne suffit plus : il est plus difficile de fournir une justification locale directe et transparente au client.
 
 2. **Pourquoi fixer `max_models`, `seed` et exclure Deep Learning ? Qu'aurait-on perdu avec `max_runtime_secs=60` ?**  
-   Fixer le nombre de modeles et la graine rend la recherche reproductible independamment de la vitesse du poste, et exclure Deep Learning elimine un algorithme non deterministe par defaut dans H2O. Avec `max_runtime_secs=60`, le nombre de modeles entraines varie selon la charge CPU et le materiel, ce qui casse la reproductibilite.
+   Fixer le nombre de modeles et la graine donne le meme espace de recherche quelle que soit la vitesse du poste, et exclure Deep Learning elimine un algorithme non deterministe par defaut dans H2O. Avec `max_runtime_secs=60`, le nombre de modeles entraines varie selon la charge CPU et le materiel, ce qui casse la reproductibilite. Le score reste tout de meme a verifier : a la relance du 23/12/2026, le meme modele arrive en tete mais son F1 passe de 0,8623 a 0,8613.
 
 3. **D'ou vient l'ecart de latence (~20 a 45x) entre H2O et FLAML ? Quel modele choisir pour un paiement temps reel ?**  
    Pour H2O, chaque requete traverse `Client HTTP -> MLflow -> wrapper Python -> serialisation/appel reseau vers la JVM H2O -> reconversion`, alors que FLAML execute directement un arbre LightGBM en memoire Python (~11 ms). Pour autoriser un paiement en temps reel sous budget de latence strict, FLAML est beaucoup plus adapte, sous reserve d'ajuster son seuil pour compenser l'ecart de F1.
