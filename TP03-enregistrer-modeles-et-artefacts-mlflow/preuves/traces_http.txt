@@ -1,0 +1,43 @@
+Tests HTTP répétés pour le compte rendu.
+Capture UTC : 2026-10-08T16:28:52.811969+00:00
+
+VALIDE
+POST http://127.0.0.1:8000/invocations
+Requête :
+{
+  "dataframe_records": [
+    {
+      "montant": 8500.0,
+      "anciennete": 3,
+      "freq_24h": 9,
+      "nuit": 1
+    }
+  ]
+}
+HTTP 200
+{
+  "predictions": [
+    1
+  ]
+}
+
+INVALIDE
+POST http://127.0.0.1:8000/invocations
+Requête :
+{
+  "dataframe_records": [
+    {
+      "montant": 8500.0,
+      "anciennete": 3,
+      "freq_24h": 9
+    }
+  ]
+}
+HTTP 400
+{
+  "error_code": "INVALID_PARAMETER_VALUE",
+  "message": "Failed to predict data '   montant  anciennete  freq_24h\n0   8500.0           3         9'. \nError: Failed to enforce schema of data '   montant  anciennete  freq_24h\n0   8500.0           3         9' with schema '['montant': double (required), 'anciennete': long (required), 'freq_24h': long (required), 'nuit': long (required)]'. Error: Model is missing inputs ['nuit'].",
+  "sqlstate": "KAM01",
+  "error_class": "SCHEMA_ENFORCEMENT_FAILED"
+}
+

@@ -1,0 +1,3 @@
+Etat initial - version: 1 -> prediction [1]
+Before rollback - version: 2 -> prediction [1]
+After rollback - version: 1 -> prediction [1]

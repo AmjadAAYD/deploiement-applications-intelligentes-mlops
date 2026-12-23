@@ -1,0 +1,153 @@
+{
+  "captured_at": "2026-10-08T16:28:52.811969+00:00",
+  "runs": [
+    {
+      "run_id": "297604d873344fdb80c5136bbb45bb3e",
+      "status": "FINISHED",
+      "params": {
+        "n_estimators": "500",
+        "max_depth": "16"
+      },
+      "metrics": {
+        "f1": 0.8669201520912547,
+        "precision": 0.8837209302325582,
+        "recall": 0.8507462686567164,
+        "roc_auc": 0.9871910608249077
+      },
+      "tags": {
+        "mlflow.user": "amjad",
+        "mlflow.source.name": ".\\src\\train_complet.py",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.source.git.commit": "77db991c313917ef7e2c26f4d863a66b54e98c39",
+        "mlflow.source.git.branch": "master",
+        "mlflow.runName": "rf-500-16",
+        "auteur": "Amjad Aayd",
+        "commit": "77db991",
+        "jeu_de_donnees": "transactions v1"
+      }
+    },
+    {
+      "run_id": "e4bfe06be68c4ba5bec3bf50781cd6e4",
+      "status": "FINISHED",
+      "params": {
+        "n_estimators": "300",
+        "max_depth": "12"
+      },
+      "metrics": {
+        "f1": 0.8636363636363636,
+        "precision": 0.8769230769230769,
+        "recall": 0.8507462686567164,
+        "roc_auc": 0.9884181244316055
+      },
+      "tags": {
+        "mlflow.user": "amjad",
+        "mlflow.source.name": ".\\src\\train_complet.py",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.source.git.commit": "77db991c313917ef7e2c26f4d863a66b54e98c39",
+        "mlflow.source.git.branch": "master",
+        "mlflow.runName": "rf-300-12",
+        "auteur": "Amjad Aayd",
+        "commit": "77db991",
+        "jeu_de_donnees": "transactions v1"
+      }
+    },
+    {
+      "run_id": "5259250e735246a2b6f25ec54d6cef71",
+      "status": "FINISHED",
+      "params": {
+        "n_estimators": "200",
+        "max_depth": "8"
+      },
+      "metrics": {
+        "f1": 0.8549019607843137,
+        "precision": 0.9008264462809917,
+        "recall": 0.8134328358208955,
+        "roc_auc": 0.9885418338415449
+      },
+      "tags": {
+        "mlflow.user": "amjad",
+        "mlflow.source.name": ".\\src\\train_complet.py",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.source.git.commit": "77db991c313917ef7e2c26f4d863a66b54e98c39",
+        "mlflow.source.git.branch": "master",
+        "mlflow.runName": "rf-200-8",
+        "auteur": "Amjad Aayd",
+        "commit": "77db991",
+        "jeu_de_donnees": "transactions v1"
+      }
+    }
+  ],
+  "versions": [
+    {
+      "version": "1",
+      "run_id": "297604d873344fdb80c5136bbb45bb3e",
+      "aliases": [
+        "production"
+      ],
+      "source": "models:/m-80edaccf103d4ddd9657f9724911f50a",
+      "description": "Selection TP3 : Random Forest 500 arbres, profondeur 16, F1 de test = 0.8669. Meilleur F1 des trois configurations."
+    },
+    {
+      "version": "2",
+      "run_id": "e4bfe06be68c4ba5bec3bf50781cd6e4",
+      "aliases": [
+        "staging"
+      ],
+      "source": "models:/m-b3477911fa9546bb869b7f0cf1d941c9",
+      "description": ""
+    },
+    {
+      "version": "3",
+      "run_id": "5259250e735246a2b6f25ec54d6cef71",
+      "aliases": [],
+      "source": "models:/m-2e0b0085c7ff4a76923c0b61820928d9",
+      "description": ""
+    }
+  ],
+  "aliases": {
+    "production": "1",
+    "staging": "2"
+  },
+  "http_tests": [
+    {
+      "test": "valide",
+      "url": "http://127.0.0.1:8000/invocations",
+      "request": {
+        "dataframe_records": [
+          {
+            "montant": 8500.0,
+            "anciennete": 3,
+            "freq_24h": 9,
+            "nuit": 1
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "predictions": [
+          1
+        ]
+      }
+    },
+    {
+      "test": "invalide",
+      "url": "http://127.0.0.1:8000/invocations",
+      "request": {
+        "dataframe_records": [
+          {
+            "montant": 8500.0,
+            "anciennete": 3,
+            "freq_24h": 9
+          }
+        ]
+      },
+      "status": 400,
+      "response": {
+        "error_code": "INVALID_PARAMETER_VALUE",
+        "message": "Failed to predict data '   montant  anciennete  freq_24h\n0   8500.0           3         9'. \nError: Failed to enforce schema of data '   montant  anciennete  freq_24h\n0   8500.0           3         9' with schema '['montant': double (required), 'anciennete': long (required), 'freq_24h': long (required), 'nuit': long (required)]'. Error: Model is missing inputs ['nuit'].",
+        "sqlstate": "KAM01",
+        "error_class": "SCHEMA_ENFORCEMENT_FAILED"
+      }
+    }
+  ]
+}
