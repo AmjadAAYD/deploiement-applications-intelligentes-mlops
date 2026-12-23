@@ -1,0 +1,4 @@
+MACHINE AAYD | SESSION amjad
+COMMANDE : python verify_clean_package.py (controle de packaging local)
+
+Package minimal rechargé ; 20 prédictions identiques ; torch exclu.

@@ -1,0 +1,8 @@
+name: projet-medicaments
+entry_points:
+  main:
+    parameters:
+      selection:
+        type: string
+        default: config
+    command: "python pipeline.py {selection}"

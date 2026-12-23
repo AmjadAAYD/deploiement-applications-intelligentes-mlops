@@ -1,0 +1,32 @@
+MACHINE AAYD | SESSION amjad
+COMMANDE : python src/auditer_source.py
+
+{
+  "csv_bytes": 747783,
+  "csv_sha256": "c45d9a8243a41aaf03fd9c61339b70f82ae73e80d1bc042702bd31e9cc3f9f6c",
+  "csv_md5": "e0dd4adc8371b49d81df797e9cc9d5db",
+  "encoding": "cp1252",
+  "rows": 5917,
+  "columns": 12,
+  "differences_after_normalization": {
+    "CODE": 0,
+    "NOM": 0,
+    "DCI1": 0,
+    "DOSAGE1": 0,
+    "UNITE_DOSAGE1": 0,
+    "FORME": 0,
+    "PRESENTATION": 0,
+    "PPV": 0,
+    "PH": 0,
+    "PRIX_BR": 0,
+    "PRINCEPS_GENERIQUE": 0,
+    "TAUX_REMBOURSEMENT": 0
+  },
+  "feature_matrices_identical": true,
+  "targets_identical": true,
+  "price_dashes": {
+    "PPV": 208,
+    "PH": 421,
+    "PRIX_BR": 27
+  }
+}

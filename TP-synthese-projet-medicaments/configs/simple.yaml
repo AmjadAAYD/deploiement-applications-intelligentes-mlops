@@ -1,0 +1,31 @@
+split:
+  test_size: 0.25
+  random_state: 42
+algorithm: gradient
+hyperparameters:
+  n_estimators: 100
+  max_depth: 3
+  learning_rate: 0.1
+validation:
+  f1_min: 0.75
+tracking_uri: http://127.0.0.1:5000
+comparisons:
+  logistique:
+    max_iter: 2000
+  knn:
+    n_neighbors: 15
+  arbre:
+    max_depth: 8
+    min_samples_leaf: 5
+  gradient:
+    n_estimators: 200
+    max_depth: 3
+  hist_gradient:
+    max_iter: 200
+    max_leaf_nodes: 15
+data:
+  file: data/brut/medicaments.csv
+  format: csv
+  encoding: cp1252
+  separator: ;
+  sha256: c45d9a8243a41aaf03fd9c61339b70f82ae73e80d1bc042702bd31e9cc3f9f6c

@@ -1,0 +1,158 @@
+{
+  "author": "",
+  "author_email": "",
+  "creator_user_id": "02391106-2ff8-4f01-81e1-8dc81ac06205",
+  "id": "2cdfd9f4-289d-4e9a-8998-50bd03f8e874",
+  "isopen": true,
+  "license_id": "odc-odbl",
+  "license_title": "Open Data Commons Open Database License (ODbL)",
+  "license_url": "https://opendefinition.org/licenses/odc-odbl",
+  "maintainer": "",
+  "maintainer_email": "",
+  "metadata_created": "2014-07-21T08:57:19.053002",
+  "metadata_modified": "2021-12-13T16:26:23.570455",
+  "name": "referentiel-des-medicaments",
+  "notes": "Les médicaments listés avec  leur type princeps ou généric, leurs prix publics de vente ainsi que leur prix hopital et leur base de remboursement \r\n",
+  "notes_ar": "لائحة الأدوية الأصلية والجنيسة، وأسعار بيعها للعموم وكذلك أسعارها في المستشفيات وأساس التعويض الخاص بها.",
+  "num_resources": 1,
+  "num_tags": 9,
+  "organization": {
+    "id": "75c4fdbb-f026-45f8-b253-f638786d9ba3",
+    "name": "caisse-nationale-des-organismes-de-prevoyance-sociale",
+    "title": "CNOPS",
+    "type": "organization",
+    "description": "Données ouvertes de la Caisse Nationale des Organismes de Prévoyance Sociale ",
+    "image_url": "2021-11-12-223137.667613CNOPS.jpg",
+    "created": "2014-07-21T08:43:38.113013",
+    "is_organization": true,
+    "approval_status": "approved",
+    "state": "active"
+  },
+  "owner_org": "75c4fdbb-f026-45f8-b253-f638786d9ba3",
+  "private": false,
+  "state": "active",
+  "title": "Réferentiel des médicaments",
+  "title_ar": "مراجع الأدوية",
+  "type": "dataset",
+  "url": "",
+  "version": "",
+  "extras": [
+    {
+      "key": "notes_fr",
+      "value": "Les médicaments listés avec  leur type princeps ou généric, leurs prix publics de vente ainsi que leur prix hopital et leur base de remboursement \r\n"
+    },
+    {
+      "key": "title_fr",
+      "value": "Réferentiel des médicaments"
+    }
+  ],
+  "groups": [
+    {
+      "description": "Données ouvertes dans le domaine de la santé.",
+      "display_name": "Santé",
+      "id": "78a87b54-a98d-4eac-9a14-73b88ea76c5a",
+      "image_display_url": "https://data.gov.ma/data/uploads/group/2021-09-26-222737.097653SANTE.png",
+      "name": "sante",
+      "title": "Santé"
+    }
+  ],
+  "resources": [
+    {
+      "cache_last_updated": null,
+      "cache_url": null,
+      "created": "2017-12-18T20:26:49.003242",
+      "datastore_active": false,
+      "description": "Les médicaments listés avec leur type princeps ou généric, leurs prix publics de vente ainsi que leur prix hopital et leur base de remboursement",
+      "format": "XLSX",
+      "hash": "",
+      "id": "094733f5-5434-4163-b837-df0e7b665127",
+      "last_modified": "2017-12-18T20:26:48.974232",
+      "metadata_modified": "2017-12-18T20:26:48.984587",
+      "mimetype": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "mimetype_inner": null,
+      "name": "Réf des médicaments",
+      "package_id": "2cdfd9f4-289d-4e9a-8998-50bd03f8e874",
+      "position": 0,
+      "resource_type": null,
+      "size": 530243,
+      "state": "active",
+      "url": "https://data.gov.ma/data/dataset/2cdfd9f4-289d-4e9a-8998-50bd03f8e874/resource/094733f5-5434-4163-b837-df0e7b665127/download/ref-des-medicaments-cnops-2014.xlsx",
+      "url_type": "upload"
+    }
+  ],
+  "tags": [
+    {
+      "display_name": "Cnops",
+      "id": "490e6b1c-43e1-4bc0-99f6-734478cbc8e1",
+      "name": "Cnops",
+      "state": "active",
+      "vocabulary_id": null
+    },
+    {
+      "display_name": "Santé",
+      "id": "cb76345d-0af0-4a1b-9ce3-a7293a19801a",
+      "name": "Santé",
+      "state": "active",
+      "vocabulary_id": null
+    },
+    {
+      "display_name": "base remboursable",
+      "id": "0cfbef4d-b9a6-41af-b479-4392269b8a93",
+      "name": "base remboursable",
+      "state": "active",
+      "vocabulary_id": null
+    },
+    {
+      "display_name": "dispositifs médiacaux",
+      "id": "bbca7e94-f0d0-482f-982e-692a532a046e",
+      "name": "dispositifs médiacaux",
+      "state": "active",
+      "vocabulary_id": null
+    },
+    {
+      "display_name": "générique",
+      "id": "188a9da4-7fe3-430c-a921-e3ac35aa3180",
+      "name": "générique",
+      "state": "active",
+      "vocabulary_id": null
+    },
+    {
+      "display_name": "médicament",
+      "id": "5885ad91-a310-472b-9f04-926f89b9de4a",
+      "name": "médicament",
+      "state": "active",
+      "vocabulary_id": null
+    },
+    {
+      "display_name": "princeps",
+      "id": "2125518b-6a26-4ab7-ac15-5f4bae5bb1cf",
+      "name": "princeps",
+      "state": "active",
+      "vocabulary_id": null
+    },
+    {
+      "display_name": "prix public de vente",
+      "id": "13adce4e-724f-492e-9ebb-e9543e1f691f",
+      "name": "prix public de vente",
+      "state": "active",
+      "vocabulary_id": null
+    },
+    {
+      "display_name": "remboursement",
+      "id": "3ae6f242-6589-46f1-974e-e16c596928c8",
+      "name": "remboursement",
+      "state": "active",
+      "vocabulary_id": null
+    }
+  ],
+  "relationships_as_subject": [],
+  "relationships_as_object": [],
+  "title_translated": {
+    "fr": "Réferentiel des médicaments",
+    "ar": "مراجع الأدوية"
+  },
+  "notes_translated": {
+    "fr": "Les médicaments listés avec  leur type princeps ou généric, leurs prix publics de vente ainsi que leur prix hopital et leur base de remboursement \r\n",
+    "ar": "لائحة الأدوية الأصلية والجنيسة، وأسعار بيعها للعموم وكذلك أسعارها في المستشفيات وأساس التعويض الخاص بها."
+  }
+}

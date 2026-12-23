@@ -1,0 +1,376 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Annexe — Code complet</title><style>body{font:17px Arial;max-width:1100px;margin:40px auto;color:#203d50}pre{font:13px Consolas;white-space:pre-wrap;background:#eef4f5;padding:24px;line-height:1.5}h2{border-bottom:2px solid #15818a;padding-bottom:8px}</style><h1>Projet Médicaments — Code complet</h1><p>Amjad Aayd · 5IASD1 · commentaires avant les traitements</p><h2>params.yaml</h2><pre>split:
+  test_size: 0.25
+  random_state: 42
+algorithm: gradient
+hyperparameters:
+  n_estimators: 200
+  max_depth: 3
+  learning_rate: 0.1
+validation:
+  f1_min: 0.75
+tracking_uri: http://127.0.0.1:5000
+comparisons:
+  logistique:
+    max_iter: 2000
+  knn:
+    n_neighbors: 15
+  arbre:
+    max_depth: 8
+    min_samples_leaf: 5
+  gradient:
+    n_estimators: 200
+    max_depth: 3
+  hist_gradient:
+    max_iter: 200
+    max_leaf_nodes: 15
+data:
+  file: data/brut/medicaments.csv
+  format: csv
+  encoding: cp1252
+  separator: ;
+  sha256: c45d9a8243a41aaf03fd9c61339b70f82ae73e80d1bc042702bd31e9cc3f9f6c
+</pre><h2>MLproject</h2><pre>name: projet-medicaments
+entry_points:
+  main:
+    parameters:
+      selection:
+        type: string
+        default: config
+    command: &quot;python pipeline.py {selection}&quot;
+</pre><h2>pipeline.py</h2><pre># Orchestrer les trois responsabilités, puis appliquer la règle externe d&#x27;acceptation.
+import sys,json,hashlib,platform
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent/&#x27;src&#x27;))
+from common import *
+import preparer,entrainer,evaluer
+import mlflow,mlflow.sklearn,joblib,skops.io
+from mlflow.models import ModelSignature
+from mlflow.types import Schema,ColSpec
+
+def main():
+    # Le choix peut être fourni par MLproject ; sinon lire params.yaml.
+    conf=settings()
+    if len(sys.argv)&gt;1 and sys.argv[1]!=&#x27;config&#x27;:
+        conf[&#x27;algorithm&#x27;]=sys.argv[1]
+        conf[&#x27;hyperparameters&#x27;]={} if sys.argv[1]==&#x27;logistique&#x27; else conf[&#x27;hyperparameters&#x27;]
+        (ROOT/&#x27;params.yaml&#x27;).write_text(yaml.safe_dump(conf,sort_keys=False),encoding=&#x27;utf-8&#x27;)
+    mlflow.set_tracking_uri(conf[&#x27;tracking_uri&#x27;]); mlflow.set_experiment(&#x27;medicaments-pipeline&#x27;)
+    with mlflow.start_run(run_name=conf[&#x27;algorithm&#x27;]+&#x27;-pipeline&#x27;) as parent:
+        mlflow.log_params({&#x27;algorithm&#x27;:conf[&#x27;algorithm&#x27;],&#x27;test_size&#x27;:conf[&#x27;split&#x27;][&#x27;test_size&#x27;],&#x27;seed&#x27;:conf[&#x27;split&#x27;][&#x27;random_state&#x27;],&#x27;f1_min&#x27;:conf[&#x27;validation&#x27;][&#x27;f1_min&#x27;],**conf[&#x27;hyperparameters&#x27;]})
+        mlflow.set_tags({&#x27;source&#x27;:&#x27;CNOPS / data.gov.ma&#x27;,&#x27;dataset_md5&#x27;:hashlib.md5(RAW.read_bytes()).hexdigest(),&#x27;dataset_sha256&#x27;:hashlib.sha256(RAW.read_bytes()).hexdigest(),&#x27;input_format&#x27;:&#x27;CSV cp1252&#x27;,&#x27;machine&#x27;:platform.node(),&#x27;catalogue_context&#x27;:&#x27;complete_unlabelled_reference&#x27;})
+        for name,action in [(&#x27;preparer&#x27;,preparer.main),(&#x27;entrainer&#x27;,entrainer.main),(&#x27;evaluer&#x27;,evaluer.main)]:
+            # Les enfants restent liés au run parent, tout en gardant leurs mesures propres.
+            with mlflow.start_run(run_name=name,nested=True):
+                metrics=action(); mlflow.log_metrics(metrics)
+            mlflow.log_metrics(metrics)
+        score=json.loads((ROOT/&#x27;reports/metrics.json&#x27;).read_text())[&#x27;f1&#x27;]
+        mlflow.log_artifact(str(ROOT/&#x27;reports/confusion.png&#x27;))
+        mlflow.log_artifact(str(ROOT/&#x27;params.yaml&#x27;))
+        if score&lt;conf[&#x27;validation&#x27;][&#x27;f1_min&#x27;]:
+            # Lever SystemExit dans le contexte marque le run FAILED et remonte code 2.
+            mlflow.set_tag(&#x27;validation&#x27;,&#x27;refuse&#x27;); print(&#x27;REFUSE : F1&#x27;,score,&#x27;&lt;&#x27;,conf[&#x27;validation&#x27;][&#x27;f1_min&#x27;],flush=True)
+            raise SystemExit(2)
+        mlflow.set_tag(&#x27;validation&#x27;,&#x27;accepte&#x27;)
+        model=joblib.load(ROOT/&#x27;models/model.joblib&#x27;)
+        # Auditer le modèle produit ici ; ne jamais approuver en bloc des types inconnus.
+        blob=skops.io.dumps(model); discovered=skops.io.get_untrusted_types(data=blob)
+        # numpy.dtype est le descripteur de type des tableaux de ce modèle local ;
+        # Tree contient ses arbres. N&#x27;approuver que ces types identifiés et les pertes connues.
+        allowed={&#x27;numpy.dtype&#x27;,&#x27;sklearn.tree._tree.Tree&#x27;,&#x27;sklearn._loss.loss.HalfBinomialLoss&#x27;,&#x27;sklearn._loss.link.LogitLink&#x27;,&#x27;sklearn._loss._loss.CyHalfBinomialLoss&#x27;}
+        if not set(discovered)&lt;=allowed: raise RuntimeError(&#x27;Types a examiner : &#x27;+str(discovered))
+        print(&#x27;Types internes approuves de ce modele local :&#x27;,discovered)
+        X=pd.read_csv(ROOT/&#x27;data/prepare/test.csv&#x27;).drop(columns=&#x27;cible&#x27;).astype(float)
+        signature=ModelSignature(inputs=Schema([ColSpec(&#x27;double&#x27;,c) for c in X.columns]),outputs=Schema([ColSpec(&#x27;long&#x27;)]))
+        info=mlflow.sklearn.log_model(model,name=&#x27;model&#x27;,signature=signature,input_example=X.iloc[:2],skops_trusted_types=discovered,pip_requirements=model_requirements(),registered_model_name=&#x27;medicament-generique&#x27;)
+        mlflow.set_tag(&#x27;model_uri&#x27;,info.model_uri)
+        print(&#x27;ACCEPTE : F1&#x27;,score,&#x27;MODEL&#x27;,info.model_uri,&#x27;RUN&#x27;,parent.info.run_id,flush=True)
+        (ROOT/&#x27;reports/last_run.json&#x27;).write_text(json.dumps({&#x27;run_id&#x27;:parent.info.run_id,&#x27;model_uri&#x27;:info.model_uri,&#x27;f1&#x27;:score}),encoding=&#x27;utf-8&#x27;)
+if __name__==&#x27;__main__&#x27;: main()
+</pre><h2>src/auditer_source.py</h2><pre># Vérifier la conversion CSV contre la référence XLSX, sans utiliser les étiquettes
+# pour corriger une variable ni modifier les deux fichiers bruts.
+import json,hashlib
+import pandas as pd
+from common import ROOT,RAW,load_raw,features,settings
+
+def main():
+    blob=RAW.read_bytes(); csv=load_raw()
+    reference=pd.read_excel(ROOT/&#x27;data/brut/ref-des-medicaments-cnops-2014.xlsx&#x27;)
+    diffs={}
+    for column in csv:
+        # Comparer les prix en nombres, les autres valeurs en texte normalisé.
+        if column in [&#x27;PPV&#x27;,&#x27;PH&#x27;,&#x27;PRIX_BR&#x27;]:
+            diff=(csv[column]-reference[column]).abs()&gt;1e-8
+            diff|=csv[column].isna()!=reference[column].isna()
+        else:
+            diff=csv[column].fillna(&#x27;&#x27;).astype(str).str.strip()!=reference[column].fillna(&#x27;&#x27;).astype(str).str.strip()
+        diffs[column]=int(diff.sum())
+    Xcsv,ycsv=features(csv); Xref,yref=features(reference)
+    # Ce contrôle explique pourquoi les performances ne doivent pas artificiellement changer.
+    pd.testing.assert_frame_equal(Xcsv,Xref,check_exact=False,rtol=0,atol=1e-12)
+    pd.testing.assert_series_equal(ycsv,yref)
+    assert not any(diffs.values())
+    raw=pd.read_csv(RAW,sep=&#x27;;&#x27;,encoding=settings()[&#x27;data&#x27;][&#x27;encoding&#x27;],dtype=str)
+    audit={&#x27;csv_bytes&#x27;:len(blob),&#x27;csv_sha256&#x27;:hashlib.sha256(blob).hexdigest(),&#x27;csv_md5&#x27;:hashlib.md5(blob).hexdigest(),&#x27;encoding&#x27;:settings()[&#x27;data&#x27;][&#x27;encoding&#x27;],&#x27;rows&#x27;:len(csv),&#x27;columns&#x27;:len(csv.columns),&#x27;differences_after_normalization&#x27;:diffs,&#x27;feature_matrices_identical&#x27;:True,&#x27;targets_identical&#x27;:True,&#x27;price_dashes&#x27;:{col:int(raw[col].str.strip().eq(&#x27;-&#x27;).sum()) for col in [&#x27;PPV&#x27;,&#x27;PH&#x27;,&#x27;PRIX_BR&#x27;]}}
+    (ROOT/&#x27;reports&#x27;).mkdir(exist_ok=True)
+    (ROOT/&#x27;reports/audit_csv.json&#x27;).write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding=&#x27;utf-8&#x27;)
+    print(json.dumps(audit,ensure_ascii=False,indent=2))
+if __name__==&#x27;__main__&#x27;: main()
+</pre><h2>src/common.py</h2><pre>&quot;&quot;&quot;Préparation unique et modèles ; aucun RandomForest ni LightGBM.&quot;&quot;&quot;
+from pathlib import Path
+import hashlib
+import pandas as pd
+import numpy as np
+import yaml
+from sklearn.pipeline import make_pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import GradientBoostingClassifier, HistGradientBoostingClassifier
+
+ROOT=Path(__file__).resolve().parents[1]
+
+def model_requirements():
+    # Enregistrer les seules dépendances utiles au modèle, pas les bibliothèques
+    # ambiantes (par exemple torch) découvertes dans l&#x27;environnement de travail.
+    from importlib.metadata import version
+    return [f&#x27;{p}=={version(p)}&#x27; for p in [&#x27;mlflow&#x27;,&#x27;numpy&#x27;,&#x27;pandas&#x27;,&#x27;scipy&#x27;,&#x27;scikit-learn&#x27;,&#x27;skops&#x27;,&#x27;joblib&#x27;]]
+
+def settings():
+    # Les réglages sont externes : le seuil ne doit jamais être codé dans le pipeline.
+    return yaml.safe_load((ROOT/&#x27;params.yaml&#x27;).read_text(encoding=&#x27;utf-8&#x27;))
+
+# Le lecteur et les tags de provenance doivent désigner le même fichier configuré.
+# Chaque commande importe cette valeur depuis params.yaml au démarrage.
+RAW=ROOT/settings()[&#x27;data&#x27;][&#x27;file&#x27;]
+
+def load_raw():
+    # Lire le fichier fourni sans le réécrire : son encodage et séparateur sont dans YAML.
+    conf=settings()[&quot;data&quot;]
+    source=ROOT/conf[&quot;file&quot;]
+    # Empêcher un entraînement sur un fichier modifié sans mise à jour de sa provenance.
+    expected=conf.get(&#x27;sha256&#x27;)
+    if expected and hashlib.sha256(source.read_bytes()).hexdigest()!=expected:
+        raise ValueError(&#x27;Empreinte SHA-256 différente de params.yaml : vérifier les données brutes.&#x27;)
+    if conf[&quot;format&quot;] == &quot;xlsx&quot;:
+        return pd.read_excel(source)
+    if conf[&#x27;format&#x27;]!=&#x27;csv&#x27;:
+        raise ValueError(&#x27;Format de données non pris en charge : &#x27;+str(conf[&#x27;format&#x27;]))
+    df=pd.read_csv(source,sep=conf[&quot;separator&quot;],encoding=conf[&quot;encoding&quot;],dtype=str)
+    # Les colonnes de prix ont des espaces de milliers et une virgule décimale.
+    # Le tiret comptable vaut zéro : cette interprétation a été vérifiée contre le XLSX.
+    for column in [&quot;PPV&quot;,&quot;PH&quot;,&quot;PRIX_BR&quot;]:
+        values=df[column].str.strip().str.replace(r&quot;\s+&quot;,&quot;&quot;,regex=True)
+        values=values.replace({&quot;-&quot;:&quot;0&quot;,&quot;–&quot;:&quot;0&quot;,&quot;—&quot;:&quot;0&quot;})
+        values=values.str.replace(&quot;,&quot;,&quot;.&quot;,regex=False)
+        # Refuser un prix invalide plutôt que de l&#x27;imputer silencieusement.
+        df[column]=pd.to_numeric(values,errors=&quot;raise&quot;)
+    return df
+
+def features(df,counts=None,rich=True):
+    # Les cinq colonnes numériques d&#x27;origine excluent tous les identifiants et noms.
+    # Le dosage invalide devient NaN ; l&#x27;imputation sera ajustée sur train seulement.
+    x=pd.DataFrame(index=df.index)
+    for c in [&#x27;PPV&#x27;,&#x27;PH&#x27;,&#x27;PRIX_BR&#x27;,&#x27;DOSAGE1&#x27;]:
+        x[c.lower()]=pd.to_numeric(df[c],errors=&#x27;coerce&#x27;)
+    x[&#x27;taux&#x27;]=pd.to_numeric(df[&#x27;TAUX_REMBOURSEMENT&#x27;].str.rstrip(&#x27;%&#x27;),errors=&#x27;coerce&#x27;)/100
+    # Construire deux ratios de prix : un prix public nul ne doit pas provoquer inf.
+    denom=x[&#x27;ppv&#x27;].replace(0,np.nan)
+    x[&#x27;ratio_hopital&#x27;]=x[&#x27;ph&#x27;]/denom
+    x[&#x27;ratio_remboursement&#x27;]=x[&#x27;prix_br&#x27;]/denom
+    if rich:
+        # Fréquence dans le catalogue sans consulter la cible : proxy de concurrence.
+        # Si counts est fourni, utiliser le seul catalogue d&#x27;entraînement (bonus honnête).
+        mapping=df[&#x27;DCI1&#x27;].value_counts() if counts is None else counts
+        x[&#x27;nombre_presentations_dci&#x27;]=df[&#x27;DCI1&#x27;].map(mapping).fillna(0)
+    # Doubles explicites pour une signature et des requêtes HTTP homogènes.
+    return x.astype(&#x27;float64&#x27;),df[&#x27;PRINCEPS_GENERIQUE&#x27;].map({&#x27;G&#x27;:1,&#x27;P&#x27;:0}).astype(&#x27;int64&#x27;)
+
+def build(name,params=None):
+    params=params or {}
+    # La graine et les réglages de comparaison viennent aussi du YAML, pas du code.
+    conf=settings(); seed=conf[&#x27;split&#x27;][&#x27;random_state&#x27;]
+    logistic_defaults=conf[&#x27;comparisons&#x27;][&#x27;logistique&#x27;]
+    factories={
+        &#x27;logistique&#x27;:lambda:LogisticRegression(**{**logistic_defaults,**params}),
+        &#x27;knn&#x27;:lambda:KNeighborsClassifier(**params),
+        &#x27;arbre&#x27;:lambda:DecisionTreeClassifier(random_state=seed,**params),
+        &#x27;gradient&#x27;:lambda:GradientBoostingClassifier(random_state=seed,**params),
+        &#x27;hist_gradient&#x27;:lambda:HistGradientBoostingClassifier(random_state=seed,**params),
+    }
+    # Imputation dans le Pipeline : sa médiane est calculée uniquement par fit(train).
+    steps=[SimpleImputer(strategy=&#x27;median&#x27;)]
+    if name in [&#x27;logistique&#x27;,&#x27;knn&#x27;]: steps.append(StandardScaler())
+    steps.append(factories[name]())
+    return make_pipeline(*steps)
+</pre><h2>src/comparer.py</h2><pre># Comparer cinq algorithmes de quatre familles ; même split et même préparation.
+import json,time,platform
+import mlflow
+from sklearn.model_selection import train_test_split,GroupShuffleSplit
+from sklearn.metrics import f1_score,precision_score,recall_score
+from common import *
+
+def main():
+    conf=settings(); mlflow.set_tracking_uri(conf[&#x27;tracking_uri&#x27;]); mlflow.set_experiment(&#x27;medicaments-exploration&#x27;)
+    df=load_raw(); tr,te=train_test_split(np.arange(len(df)),**conf[&#x27;split&#x27;])
+    models=conf[&#x27;comparisons&#x27;]
+    results=[]
+    for rich in [False,True]:
+        X,y=features(df,rich=rich)
+        for name,params in models.items():
+            with mlflow.start_run(run_name=name+(&#x27;-avec_dci&#x27; if rich else &#x27;-sans_dci&#x27;)):
+                m=build(name,params); start=time.perf_counter(); m.fit(X.iloc[tr],y.iloc[tr]); elapsed=time.perf_counter()-start; pred=m.predict(X.iloc[te])
+                values={&#x27;f1&#x27;:f1_score(y.iloc[te],pred),&#x27;precision&#x27;:precision_score(y.iloc[te],pred),&#x27;recall&#x27;:recall_score(y.iloc[te],pred),&#x27;training_seconds&#x27;:elapsed}
+                mlflow.log_params({&#x27;algorithm&#x27;:name,&#x27;n_features&#x27;:len(X.columns),&#x27;rich&#x27;:rich,**params}); mlflow.log_metrics(values)
+                mlflow.set_tags({&#x27;dataset&#x27;:&#x27;CNOPS 2014 / export CSV utilisateur&#x27;,&#x27;source&#x27;:&#x27;https://data.gov.ma/data/fr/dataset/referentiel-des-medicaments&#x27;,&#x27;input_format&#x27;:&#x27;CSV cp1252&#x27;,&#x27;dataset_sha256&#x27;:conf[&#x27;data&#x27;][&#x27;sha256&#x27;],&#x27;machine&#x27;:platform.node()})
+                results.append({&#x27;algorithm&#x27;:name,&#x27;rich&#x27;:rich,**values}); print(results[-1],flush=True)
+    # Bonus : calculer la fréquence exclusivement depuis train et comparer un split par DCI.
+    bonus=[]
+    gtr,gte=next(GroupShuffleSplit(n_splits=1,test_size=.25,random_state=42).split(df,groups=df[&#x27;DCI1&#x27;]))
+    for label,a,b in [(&#x27;random_train_counts&#x27;,tr,te),(&#x27;group_train_counts&#x27;,gtr,gte)]:
+        counts=df.iloc[a][&#x27;DCI1&#x27;].value_counts(); X,y=features(df,counts=counts)
+        m=build(&#x27;gradient&#x27;,models[&#x27;gradient&#x27;]); m.fit(X.iloc[a],y.iloc[a]); pred=m.predict(X.iloc[b])
+        bonus.append({&#x27;split&#x27;:label,&#x27;train&#x27;:len(a),&#x27;test&#x27;:len(b),&#x27;f1&#x27;:f1_score(y.iloc[b],pred),&#x27;unknown_dci_test&#x27;:int((~df.iloc[b][&#x27;DCI1&#x27;].isin(counts.index)).sum())})
+    # Contrôle : distinguer le problème du proxy inconnu du changement de population.
+    X,y=features(df,rich=False); m=build(&#x27;gradient&#x27;,models[&#x27;gradient&#x27;])
+    m.fit(X.iloc[gtr],y.iloc[gtr]); pred=m.predict(X.iloc[gte])
+    bonus.append({&#x27;split&#x27;:&#x27;group_without_count&#x27;,&#x27;f1&#x27;:f1_score(y.iloc[gte],pred),&#x27;train&#x27;:len(gtr),&#x27;test&#x27;:len(gte)})
+    # Mesurer les présentations presque identiques en excluant uniquement leur code-barres.
+    keys=df.drop(columns=[&#x27;CODE&#x27;]).astype(str).agg(&#x27;|&#x27;.join,axis=1)
+    duplicate_test=int(keys.iloc[te].isin(set(keys.iloc[tr])).sum())
+    molecule_overlap=int(df.iloc[te][&#x27;DCI1&#x27;].isin(set(df.iloc[tr][&#x27;DCI1&#x27;])).sum())
+    data={&#x27;comparison&#x27;:results,&#x27;bonus&#x27;:bonus,&#x27;duplicate_test_seen_in_train&#x27;:duplicate_test,&#x27;test_rows&#x27;:len(te),&#x27;test_dci_seen_in_train&#x27;:molecule_overlap}
+    (ROOT/&#x27;reports/comparison.json&#x27;).write_text(json.dumps(data,indent=2),encoding=&#x27;utf-8&#x27;)
+    print(&#x27;BONUS / risques :&#x27;,json.dumps({k:v for k,v in data.items() if k!=&#x27;comparison&#x27;},indent=2),flush=True)
+if __name__==&#x27;__main__&#x27;: main()
+</pre><h2>src/entrainer.py</h2><pre># Responsabilité 2 : ajuster l&#x27;imputation, l&#x27;échelle éventuelle et le modèle sur train.
+import time,joblib
+from common import *
+def main():
+    conf=settings(); df=pd.read_csv(ROOT/&#x27;data/prepare/train.csv&#x27;)
+    X=df.drop(columns=&#x27;cible&#x27;); y=df[&#x27;cible&#x27;]
+    m=build(conf[&#x27;algorithm&#x27;],conf[&#x27;hyperparameters&#x27;])
+    start=time.perf_counter(); m.fit(X,y); elapsed=time.perf_counter()-start
+    (ROOT/&#x27;models&#x27;).mkdir(exist_ok=True); joblib.dump(m,ROOT/&#x27;models/model.joblib&#x27;)
+    print(&#x27;Entrainement :&#x27;,conf[&#x27;algorithm&#x27;],&#x27;duree&#x27;,round(elapsed,4),&#x27;s&#x27;)
+    return {&#x27;training_seconds&#x27;:elapsed}
+if __name__==&#x27;__main__&#x27;: main()
+</pre><h2>src/evaluer.py</h2><pre># Responsabilité 3 : évaluer sur le test réservé et sauvegarder les preuves.
+import json,joblib
+import matplotlib; matplotlib.use(&#x27;Agg&#x27;)
+import matplotlib.pyplot as plt
+from sklearn.metrics import f1_score,precision_score,recall_score,ConfusionMatrixDisplay
+from common import *
+def main():
+    df=pd.read_csv(ROOT/&#x27;data/prepare/test.csv&#x27;); m=joblib.load(ROOT/&#x27;models/model.joblib&#x27;)
+    pred=m.predict(df.drop(columns=&#x27;cible&#x27;)); y=df[&#x27;cible&#x27;]
+    metrics={&#x27;f1&#x27;:f1_score(y,pred),&#x27;precision&#x27;:precision_score(y,pred),&#x27;recall&#x27;:recall_score(y,pred)}
+    (ROOT/&#x27;reports&#x27;).mkdir(exist_ok=True)
+    (ROOT/&#x27;reports/metrics.json&#x27;).write_text(json.dumps(metrics,indent=2),encoding=&#x27;utf-8&#x27;)
+    # Le graphique associe les erreurs aux deux classes, pas uniquement à un score moyen.
+    ConfusionMatrixDisplay.from_predictions(y,pred,display_labels=[&#x27;Princeps&#x27;,&#x27;Generique&#x27;])
+    plt.savefig(ROOT/&#x27;reports/confusion.png&#x27;,dpi=150,bbox_inches=&#x27;tight&#x27;); plt.close()
+    print(&#x27;Evaluation :&#x27;,metrics); return metrics
+if __name__==&#x27;__main__&#x27;: main()
+</pre><h2>src/explorer.py</h2><pre># Explorer et contrôler le fichier réel avant de construire le moindre modèle.
+import sys,json,hashlib,platform
+import importlib.metadata as meta
+from common import ROOT,RAW,load_raw,settings
+import pandas as pd
+
+def explore():
+    blob=RAW.read_bytes(); df=load_raw()
+    d=dict(machine=platform.node(),session=__import__(&#x27;getpass&#x27;).getuser(),bytes=len(blob),md5=hashlib.md5(blob).hexdigest(),shape=list(df.shape),columns=df.columns.tolist(),missing=df.isna().sum().to_dict(),target=df[&#x27;PRINCEPS_GENERIQUE&#x27;].value_counts().to_dict(),taux=df[&#x27;TAUX_REMBOURSEMENT&#x27;].value_counts().to_dict(),ppv=df[&#x27;PPV&#x27;].describe().to_dict(),molecules=int(df[&#x27;DCI1&#x27;].nunique()),dosage_non_numerique=int((df[&#x27;DOSAGE1&#x27;].notna()&amp;pd.to_numeric(df[&#x27;DOSAGE1&#x27;],errors=&#x27;coerce&#x27;).isna()).sum()),versions={p:meta.version(p) for p in [&#x27;pandas&#x27;,&#x27;scikit-learn&#x27;,&#x27;openpyxl&#x27;]},python=platform.python_version())
+    # Ne pas poursuivre si la ressource diverge des contrôles explicites de l&#x27;énoncé.
+    assert hashlib.sha256(blob).hexdigest()==settings()[&#x27;data&#x27;][&#x27;sha256&#x27;]
+    d[&#x27;sha256&#x27;]=hashlib.sha256(blob).hexdigest()
+    d[&#x27;format&#x27;]=&#x27;CSV cp1252 / point-virgule / prix français&#x27;
+    assert d[&#x27;shape&#x27;]==[5917,12] and d[&#x27;target&#x27;]=={&#x27;P&#x27;:3031,&#x27;G&#x27;:2886}
+    assert d[&#x27;missing&#x27;][&#x27;DOSAGE1&#x27;]==181 and d[&#x27;missing&#x27;][&#x27;UNITE_DOSAGE1&#x27;]==171
+    assert sum(d[&#x27;missing&#x27;].values())==352
+    assert d[&#x27;taux&#x27;]=={&#x27;70%&#x27;:3940,&#x27;0%&#x27;:1977}
+    assert d[&#x27;ppv&#x27;][&#x27;50%&#x27;]==65.4 and d[&#x27;ppv&#x27;][&#x27;max&#x27;]==38480 and d[&#x27;molecules&#x27;]==1134
+    (ROOT/&#x27;reports&#x27;).mkdir(exist_ok=True)
+    (ROOT/&#x27;reports/exploration.json&#x27;).write_text(json.dumps(d,ensure_ascii=False,indent=2),encoding=&#x27;utf-8&#x27;)
+    print(json.dumps(d,ensure_ascii=False,indent=2)); return df
+if __name__==&#x27;__main__&#x27;: explore()
+</pre><h2>src/preparer.py</h2><pre># Responsabilité 1 : préparer les variables et le split, sans entraîner le classifieur.
+from common import *
+from sklearn.model_selection import train_test_split
+
+def main():
+    conf=settings(); df=load_raw()
+    X,y=features(df)
+    # Utiliser la fréquence du catalogue complet, sans cible : contexte transductif déclaré.
+    # Les transformateurs appris (médianes, standardisation) restent réservés à train.
+    tr,te=train_test_split(np.arange(len(df)),**conf[&#x27;split&#x27;])
+    folder=ROOT/&#x27;data/prepare&#x27;; folder.mkdir(exist_ok=True)
+    X.assign(cible=y).iloc[tr].to_csv(folder/&#x27;train.csv&#x27;,index=False)
+    X.assign(cible=y).iloc[te].to_csv(folder/&#x27;test.csv&#x27;,index=False)
+    assert len(tr)==4437 and len(te)==1480
+    print(f&#x27;Preparation : {len(tr)} train / {len(te)} test ; {len(X.columns)} variables double&#x27;)
+    return {&#x27;train_rows&#x27;:len(tr),&#x27;test_rows&#x27;:len(te),&#x27;features&#x27;:len(X.columns)}
+if __name__==&#x27;__main__&#x27;: main()
+</pre><h2>src/registre.py</h2><pre># Promouvoir puis restaurer les alias ; recharger le même URI à chaque décision.
+import json,platform
+import mlflow
+from mlflow import MlflowClient
+from common import *
+
+def main():
+    conf=settings(); mlflow.set_tracking_uri(conf[&#x27;tracking_uri&#x27;]); c=MlflowClient()
+    versions=list(c.search_model_versions(&quot;name=&#x27;medicament-generique&#x27;&quot;))
+    scores={v.version:c.get_run(v.run_id).data.metrics[&#x27;f1&#x27;] for v in versions}
+    # Trier par F1 mesuré, sans supposer que le numéro le plus récent est le meilleur.
+    ordered=sorted(versions,key=lambda v:scores[v.version],reverse=True)
+    best,candidate=ordered[0],ordered[1]
+    for v in ordered: print(&#x27;Version&#x27;,v.version,&#x27;F1&#x27;,scores[v.version])
+    c.set_registered_model_alias(&#x27;medicament-generique&#x27;,&#x27;production&#x27;,best.version)
+    c.set_registered_model_alias(&#x27;medicament-generique&#x27;,&#x27;staging&#x27;,candidate.version)
+    c.update_model_version(&#x27;medicament-generique&#x27;,best.version,description=&#x27;Selection academique : meilleur F1 mesure, sans validation clinique ; Amjad Aayd, 5IASD1.&#x27;)
+    df=load_raw(); X,y=features(df)
+    uri=&#x27;models:/medicament-generique@production&#x27;
+    events=[]
+    def predict(label):
+        # Le client ne change pas d&#x27;URI : seule la résolution de l&#x27;alias change.
+        version=c.get_model_version_by_alias(&#x27;medicament-generique&#x27;,&#x27;production&#x27;)
+        model=mlflow.pyfunc.load_model(uri); pred=model.predict(X.iloc[:1])
+        event={&#x27;phase&#x27;:label,&#x27;version&#x27;:version.version,&#x27;prediction&#x27;:[int(z) for z in pred]}
+        events.append(event); print(event,flush=True); return model
+    predict(&#x27;initial&#x27;)
+    try:
+        c.set_registered_model_alias(&#x27;medicament-generique&#x27;,&#x27;production&#x27;,candidate.version); predict(&#x27;promotion&#x27;)
+    finally:
+        c.set_registered_model_alias(&#x27;medicament-generique&#x27;,&#x27;production&#x27;,best.version)
+    model=predict(&#x27;rollback&#x27;)
+    # Choisir deux vraies lignes, une par classe, correctement prédites par le modèle.
+    # Ce test vérifie l&#x27;API, pas une estimation non biaisée de performance.
+    predictions=model.predict(X)
+    indices=[int(np.flatnonzero((y.to_numpy()==k)&amp;(predictions==k))[0]) for k in [1,0]]
+    selected=X.iloc[indices]
+    payload={&#x27;dataframe_split&#x27;:{&#x27;columns&#x27;:selected.columns.tolist(),&#x27;data&#x27;:selected.values.tolist()}}
+    (ROOT/&#x27;reports/http_valid.json&#x27;).write_text(json.dumps(payload,indent=2),encoding=&#x27;utf-8&#x27;)
+    bad=selected.drop(columns=&#x27;dosage1&#x27;)
+    (ROOT/&#x27;reports/http_invalid.json&#x27;).write_text(json.dumps({&#x27;dataframe_split&#x27;:{&#x27;columns&#x27;:bad.columns.tolist(),&#x27;data&#x27;:bad.values.tolist()}},indent=2),encoding=&#x27;utf-8&#x27;)
+    details={&#x27;machine&#x27;:platform.node(),&#x27;versions&#x27;:scores,&#x27;best&#x27;:best.version,&#x27;staging&#x27;:candidate.version,&#x27;events&#x27;:events,&#x27;selected_rows&#x27;:df.iloc[indices][[&#x27;CODE&#x27;,&#x27;NOM&#x27;,&#x27;PRINCEPS_GENERIQUE&#x27;]].to_dict(&#x27;records&#x27;)}
+    (ROOT/&#x27;reports/registry.json&#x27;).write_text(json.dumps(details,ensure_ascii=False,indent=2,default=str),encoding=&#x27;utf-8&#x27;)
+    print(&#x27;Exemples reels :&#x27;,details[&#x27;selected_rows&#x27;])
+if __name__==&#x27;__main__&#x27;: main()
+</pre><h2>src/test_http.py</h2><pre># Tester l&#x27;API avec les deux lignes réelles sélectionnées par registre.py.
+# Les réponses sont archivées telles quelles ; une capture terminal n&#x27;est pas simulée.
+import json,requests,platform
+from common import ROOT
+def main():
+    results=[]
+    for label,expected in [(&#x27;valid&#x27;,200),(&#x27;invalid&#x27;,400)]:
+        body=json.loads((ROOT/f&#x27;reports/http_{label}.json&#x27;).read_text())
+        response=requests.post(&#x27;http://127.0.0.1:8000/invocations&#x27;,json=body,timeout=30)
+        data={&#x27;case&#x27;:label,&#x27;machine&#x27;:platform.node(),&#x27;request&#x27;:body,&#x27;status&#x27;:response.status_code,&#x27;response&#x27;:response.json()}
+        assert response.status_code==expected,data
+        if label==&#x27;valid&#x27;: assert data[&#x27;response&#x27;][&#x27;predictions&#x27;]==[1,0]
+        else: assert &#x27;dosage1&#x27; in data[&#x27;response&#x27;][&#x27;message&#x27;]
+        print(json.dumps(data,ensure_ascii=False,indent=2),flush=True); results.append(data)
+    (ROOT/&#x27;reports/http_results.json&#x27;).write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding=&#x27;utf-8&#x27;)
+if __name__==&#x27;__main__&#x27;: main()
+</pre></html>

@@ -1,0 +1,42 @@
+MACHINE AAYD | SESSION amjad
+COMMANDE : python src/registre.py
+
+Version 1 F1 0.7946741415557113
+Version 2 F1 0.7902777777777777
+
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]
+Downloading artifacts:  14%|█▍        | 1/7 [00:00<00:00,  7.93it/s]
+Downloading artifacts:  14%|█▍        | 1/7 [00:00<00:00,  7.93it/s]
+Downloading artifacts:  29%|██▊       | 2/7 [00:00<00:00,  7.93it/s]
+Downloading artifacts:  43%|████▎     | 3/7 [00:00<00:00,  7.93it/s]
+Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00,  7.93it/s]
+Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00,  7.93it/s]
+Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00,  7.93it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00,  7.93it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 34.55it/s]
+{'phase': 'initial', 'version': '1', 'prediction': [0]}
+
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]
+Downloading artifacts:  14%|█▍        | 1/7 [00:00<00:00, 20.34it/s]
+Downloading artifacts:  29%|██▊       | 2/7 [00:00<00:00, 31.17it/s]
+Downloading artifacts:  43%|████▎     | 3/7 [00:00<00:00, 34.82it/s]
+Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00, 38.78it/s]
+Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00, 38.78it/s]
+Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00, 38.78it/s]
+Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 38.78it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 38.78it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 39.16it/s]
+{'phase': 'promotion', 'version': '2', 'prediction': [0]}
+
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]
+Downloading artifacts:  14%|█▍        | 1/7 [00:00<00:00, 18.18it/s]
+Downloading artifacts:  29%|██▊       | 2/7 [00:00<00:00, 28.98it/s]
+Downloading artifacts:  43%|████▎     | 3/7 [00:00<00:00, 31.74it/s]
+Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00, 37.91it/s]
+Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00, 37.91it/s]
+Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00, 37.91it/s]
+Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 37.91it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 37.91it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 34.87it/s]
+{'phase': 'rollback', 'version': '1', 'prediction': [0]}
+Exemples reels : [{'CODE': '6118000120155', 'NOM': 'ZADRYL', 'PRINCEPS_GENERIQUE': 'G'}, {'CODE': '6118001230068', 'NOM': 'URO / EAU POUR IRRIGATION', 'PRINCEPS_GENERIQUE': 'P'}]

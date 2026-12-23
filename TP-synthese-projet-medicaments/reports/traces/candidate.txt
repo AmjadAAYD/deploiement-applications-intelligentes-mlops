@@ -1,0 +1,29 @@
+MACHINE AAYD | SESSION amjad
+COMMANDE : python pipeline.py (params : gradient, 100 arbres)
+
+Preparation : 4437 train / 1480 test ; 8 variables double
+🏃 View run preparer at: http://127.0.0.1:5000/#/experiments/2/runs/68a36b81a97f4ddb820fcb042c55ffd4
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+Entrainement : gradient duree 1.0834 s
+🏃 View run entrainer at: http://127.0.0.1:5000/#/experiments/2/runs/435a8626641549ca94ecb5f5ae6adaa4
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+Evaluation : {'f1': 0.7902777777777777, 'precision': 0.7773224043715847, 'recall': 0.8036723163841808}
+🏃 View run evaluer at: http://127.0.0.1:5000/#/experiments/2/runs/d15c04e9d8ec432cb7fb27a22f67385a
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+Types internes approuves de ce modele local : ['numpy.dtype', 'sklearn.tree._tree.Tree']
+
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]
+Downloading artifacts:  14%|█▍        | 1/7 [00:00<?, ?it/s]
+Downloading artifacts:  29%|██▊       | 2/7 [00:00<00:00, 1999.19it/s]
+Downloading artifacts:  43%|████▎     | 3/7 [00:00<00:00, 2998.79it/s]
+Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00, 3998.38it/s]
+Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00, 4997.98it/s]
+Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 5997.57it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 2333.69it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 2333.69it/s]
+Registered model 'medicament-generique' already exists. Creating a new version of this model...
+2026/10/10 12:53:24 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: medicament-generique, version 2
+Created version '2' of model 'medicament-generique'.
+ACCEPTE : F1 0.7902777777777777 MODEL models:/m-76ec0f9fa61948d68a4366557a165e0c RUN 2071b8b0b5b046c0838fea480be81b6b
+🏃 View run gradient-pipeline at: http://127.0.0.1:5000/#/experiments/2/runs/2071b8b0b5b046c0838fea480be81b6b
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2

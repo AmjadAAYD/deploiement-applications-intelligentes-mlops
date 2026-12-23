@@ -1,0 +1,93 @@
+[
+  {
+    "case": "valid",
+    "machine": "AAYD",
+    "request": {
+      "dataframe_split": {
+        "columns": [
+          "ppv",
+          "ph",
+          "prix_br",
+          "dosage1",
+          "taux",
+          "ratio_hopital",
+          "ratio_remboursement",
+          "nombre_presentations_dci"
+        ],
+        "data": [
+          [
+            31.9,
+            19.9,
+            31.9,
+            1.0,
+            0.7,
+            0.6238244514106583,
+            1.0,
+            31.0
+          ],
+          [
+            95.0,
+            0.0,
+            95.0,
+            3000.0,
+            0.0,
+            0.0,
+            1.0,
+            5.0
+          ]
+        ]
+      }
+    },
+    "status": 200,
+    "response": {
+      "predictions": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "case": "invalid",
+    "machine": "AAYD",
+    "request": {
+      "dataframe_split": {
+        "columns": [
+          "ppv",
+          "ph",
+          "prix_br",
+          "taux",
+          "ratio_hopital",
+          "ratio_remboursement",
+          "nombre_presentations_dci"
+        ],
+        "data": [
+          [
+            31.9,
+            19.9,
+            31.9,
+            0.7,
+            0.6238244514106583,
+            1.0,
+            31.0
+          ],
+          [
+            95.0,
+            0.0,
+            95.0,
+            0.0,
+            0.0,
+            1.0,
+            5.0
+          ]
+        ]
+      }
+    },
+    "status": 400,
+    "response": {
+      "error_code": "INVALID_PARAMETER_VALUE",
+      "message": "Failed to predict data '    ppv    ph  ...  ratio_remboursement  nombre_presentations_dci\n0  31.9  19.9  ...                  1.0                      31.0\n1  95.0   0.0  ...                  1.0                       5.0\n\n[2 rows x 7 columns]'. \nError: Failed to enforce schema of data '    ppv    ph  ...  ratio_remboursement  nombre_presentations_dci\n0  31.9  19.9  ...                  1.0                      31.0\n1  95.0   0.0  ...                  1.0                       5.0\n\n[2 rows x 7 columns]' with schema '['ppv': double (required), 'ph': double (required), 'prix_br': double (required), 'dosage1': double (required), 'taux': double (required), 'ratio_hopital': double (required), 'ratio_remboursement': double (required), 'nombre_presentations_dci': double (required)]'. Error: Model is missing inputs ['dosage1'].",
+      "sqlstate": "KAM01",
+      "error_class": "SCHEMA_ENFORCEMENT_FAILED"
+    }
+  }
+]

@@ -1,0 +1,17 @@
+MACHINE AAYD | SESSION amjad
+COMMANDE : python pipeline.py logistique
+
+2026/10/10 12:47:19 INFO mlflow.tracking.fluent: Experiment with name 'medicaments-pipeline' does not exist. Creating a new experiment.
+Preparation : 4437 train / 1480 test ; 8 variables double
+🏃 View run preparer at: http://127.0.0.1:5000/#/experiments/2/runs/7d31498eae314aaaa79d121b6fdca350
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+Entrainement : logistique duree 0.0257 s
+🏃 View run entrainer at: http://127.0.0.1:5000/#/experiments/2/runs/3ca3147fb84243c8ac04e96c6371361c
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+Evaluation : {'f1': 0.7367657722987673, 'precision': 0.7570789865871833, 'recall': 0.7175141242937854}
+🏃 View run evaluer at: http://127.0.0.1:5000/#/experiments/2/runs/dab9cbf0215747a9925719499f49df4b
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+REFUSE : F1 0.7367657722987673 < 0.75
+🏃 View run logistique-pipeline at: http://127.0.0.1:5000/#/experiments/2/runs/98acbc61dada4090986263dd69ec1240
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+EXIT_CODE=2

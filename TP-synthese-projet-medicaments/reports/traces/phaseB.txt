@@ -1,0 +1,61 @@
+MACHINE AAYD | SESSION amjad
+COMMANDE : python src/comparer.py
+
+2026/10/10 12:46:56 INFO mlflow.tracking.fluent: Experiment with name 'medicaments-exploration' does not exist. Creating a new experiment.
+{'algorithm': 'logistique', 'rich': False, 'f1': 0.6874189364461738, 'precision': 0.6354916067146283, 'recall': 0.748587570621469, 'training_seconds': 0.03293130000020028}
+🏃 View run logistique-sans_dci at: http://127.0.0.1:5000/#/experiments/1/runs/65bed7a27d4f4f3fbdf695fd0d080463
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1
+{'algorithm': 'knn', 'rich': False, 'f1': 0.668, 'precision': 0.6325757575757576, 'recall': 0.7076271186440678, 'training_seconds': 0.0259635000002163}
+🏃 View run knn-sans_dci at: http://127.0.0.1:5000/#/experiments/1/runs/b8c0125bb710423fbf4df97bd8fbb9b5
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1
+{'algorithm': 'arbre', 'rich': False, 'f1': 0.7091932457786116, 'precision': 0.6363636363636364, 'recall': 0.8008474576271186, 'training_seconds': 0.035226100000727456}
+🏃 View run arbre-sans_dci at: http://127.0.0.1:5000/#/experiments/1/runs/c9d45f5669304dc8aacdb160192600a1
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1
+{'algorithm': 'gradient', 'rich': False, 'f1': 0.7112299465240641, 'precision': 0.6751269035532995, 'recall': 0.751412429378531, 'training_seconds': 2.10052320000068}
+🏃 View run gradient-sans_dci at: http://127.0.0.1:5000/#/experiments/1/runs/fe534b10c07948cb8b531d1d2c147b85
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1
+{'algorithm': 'hist_gradient', 'rich': False, 'f1': 0.7074468085106383, 'precision': 0.6683417085427136, 'recall': 0.751412429378531, 'training_seconds': 2.445879500000956}
+🏃 View run hist_gradient-sans_dci at: http://127.0.0.1:5000/#/experiments/1/runs/8987c0f78d1549c09234c0e84e85f75c
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1
+{'algorithm': 'logistique', 'rich': True, 'f1': 0.7367657722987673, 'precision': 0.7570789865871833, 'recall': 0.7175141242937854, 'training_seconds': 0.026836400000320282}
+🏃 View run logistique-avec_dci at: http://127.0.0.1:5000/#/experiments/1/runs/286cdadbc3d449b4b3e00a90011ca382
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1
+{'algorithm': 'knn', 'rich': True, 'f1': 0.7673301304049417, 'precision': 0.7463284379172229, 'recall': 0.78954802259887, 'training_seconds': 0.02165410000088741}
+🏃 View run knn-avec_dci at: http://127.0.0.1:5000/#/experiments/1/runs/8db215b895ad479699cfaaacb5209810
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1
+{'algorithm': 'arbre', 'rich': True, 'f1': 0.7646258503401361, 'precision': 0.7375328083989501, 'recall': 0.7937853107344632, 'training_seconds': 0.036194500000419794}
+🏃 View run arbre-avec_dci at: http://127.0.0.1:5000/#/experiments/1/runs/81e98d95da46461a81aa6193487695a8
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1
+{'algorithm': 'gradient', 'rich': True, 'f1': 0.7946741415557113, 'precision': 0.7885952712100139, 'recall': 0.8008474576271186, 'training_seconds': 2.218258799999603}
+🏃 View run gradient-avec_dci at: http://127.0.0.1:5000/#/experiments/1/runs/703d741600ce41dfb147d696b47671ad
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1
+{'algorithm': 'hist_gradient', 'rich': True, 'f1': 0.7899860917941586, 'precision': 0.7780821917808219, 'recall': 0.8022598870056498, 'training_seconds': 0.42547079999894777}
+🏃 View run hist_gradient-avec_dci at: http://127.0.0.1:5000/#/experiments/1/runs/6db2945fc06a4b7c91bb84dde54f3724
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1
+BONUS / risques : {
+  "bonus": [
+    {
+      "split": "random_train_counts",
+      "train": 4437,
+      "test": 1480,
+      "f1": 0.776657060518732,
+      "unknown_dci_test": 139
+    },
+    {
+      "split": "group_train_counts",
+      "train": 4577,
+      "test": 1340,
+      "f1": 0.020100502512562814,
+      "unknown_dci_test": 1340
+    },
+    {
+      "split": "group_without_count",
+      "f1": 0.6515028432168968,
+      "train": 4577,
+      "test": 1340
+    }
+  ],
+  "duplicate_test_seen_in_train": 250,
+  "test_rows": 1480,
+  "test_dci_seen_in_train": 1341
+}

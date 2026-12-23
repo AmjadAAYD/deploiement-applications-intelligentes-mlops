@@ -1,0 +1,16 @@
+MACHINE AAYD | SESSION amjad
+COMMANDE : python snapshot.py (controle de la livraison)
+
+
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]
+Downloading artifacts:  14%|█▍        | 1/7 [00:00<00:00,  8.85it/s]
+Downloading artifacts:  14%|█▍        | 1/7 [00:00<00:00,  8.85it/s]
+Downloading artifacts:  29%|██▊       | 2/7 [00:00<00:00,  8.85it/s]
+Downloading artifacts:  43%|████▎     | 3/7 [00:00<00:00,  8.85it/s]
+Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00,  8.85it/s]
+Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00,  8.85it/s]
+Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00,  8.85it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00,  8.85it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 32.99it/s]
+2 versions >= seuil ; 2 parents acceptés avec 3 enfants chacun ; refus FAILED vérifié.
+Environnement {'mlflow': '3.16.1', 'scikit-learn': '1.8.0', 'pandas': '2.3.3', 'numpy': '2.3.5', 'scipy': '1.17.1', 'openpyxl': '3.1.5', 'PyYAML': '6.0.3', 'joblib': '1.5.3', 'skops': '0.16.0', 'matplotlib': '3.10.8', 'requests': '2.32.5', 'uvicorn': '0.23.2'}

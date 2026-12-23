@@ -1,0 +1,41 @@
+artifact_path: mlflow-artifacts:/2/models/m-92a5a05317dc4d2d84569c779eecb87f/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.12.10
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.8.0
+    skops_trusted_types:
+    - numpy.dtype
+    - sklearn.tree._tree.Tree
+is_signature_from_type_hint: false
+mlflow_version: 3.16.1
+model_id: m-92a5a05317dc4d2d84569c779eecb87f
+model_size_bytes: 6552689
+model_uuid: m-92a5a05317dc4d2d84569c779eecb87f
+prompts: null
+run_id: 449f118b63c346e5aa673cc576440230
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "double", "name": "ppv", "required": true}, {"type": "double",
+    "name": "ph", "required": true}, {"type": "double", "name": "prix_br", "required":
+    true}, {"type": "double", "name": "dosage1", "required": true}, {"type": "double",
+    "name": "taux", "required": true}, {"type": "double", "name": "ratio_hopital",
+    "required": true}, {"type": "double", "name": "ratio_remboursement", "required":
+    true}, {"type": "double", "name": "nombre_presentations_dci", "required": true}]'
+  outputs: '[{"type": "long", "required": true}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-10-10 12:49:35.647305'

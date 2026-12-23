@@ -1,0 +1,12 @@
+mlflow==3.16.1
+scikit-learn==1.8.0
+pandas==2.3.3
+numpy==2.3.5
+scipy==1.17.1
+openpyxl==3.1.5
+PyYAML==6.0.3
+joblib==1.5.3
+skops==0.16.0
+matplotlib==3.10.8
+requests==2.32.5
+uvicorn==0.23.2

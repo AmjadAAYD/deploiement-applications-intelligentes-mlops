@@ -1,0 +1,44 @@
+{
+  "machine": "AAYD",
+  "versions": {
+    "2": 0.7902777777777777,
+    "1": 0.7946741415557113
+  },
+  "best": "1",
+  "staging": "2",
+  "events": [
+    {
+      "phase": "initial",
+      "version": "1",
+      "prediction": [
+        0
+      ]
+    },
+    {
+      "phase": "promotion",
+      "version": "2",
+      "prediction": [
+        0
+      ]
+    },
+    {
+      "phase": "rollback",
+      "version": "1",
+      "prediction": [
+        0
+      ]
+    }
+  ],
+  "selected_rows": [
+    {
+      "CODE": "6118000120155",
+      "NOM": "ZADRYL",
+      "PRINCEPS_GENERIQUE": "G"
+    },
+    {
+      "CODE": "6118001230068",
+      "NOM": "URO / EAU POUR IRRIGATION",
+      "PRINCEPS_GENERIQUE": "P"
+    }
+  ]
+}
