@@ -1,0 +1,15 @@
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.knwf binary
+*.pkcls binary
+*.xlsx binary
+
+# Les empreintes DVC et SHA-256 portent sur ces octets exacts : pas de conversion de fin de ligne
+TP0[127]*/data/transactions.csv -text
+TP-synthese-projet-medicaments/data/brut/medicaments.csv -text
+
+TP04-versioning-donnees-dvc/dvcstore/** -text
+TP04-versioning-donnees-dvc/src/*.py text eol=lf
+TP04-versioning-donnees-dvc/reports/metrics.json -text

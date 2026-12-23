@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Environments & secrets
+.env
+certs/
+*.pem
+*.key
+
+# Databases, caches & heavy binary artifacts
+mlflow.db
+mlruns/
+mlartifacts/
+*.sqlite3
+.dvc/cache/
+.dvc/tmp/
+*.tar
+*.zip
+*.rar
+*.pkl
+*.skops
+!TP05-automl-et-low-code/models/fraude-gb.pkcls
+
+# Node / Mobile / Flutter
+node_modules/
+.expo/
+.dart_tool/
+build/
+dist/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
