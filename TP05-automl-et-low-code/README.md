@@ -30,6 +30,7 @@ TP05-automl-et-low-code/
 │   └── tp5-fraude-rf-corrige.knwf      # Meme workflow, Random Forest corrige et reexecute
 ├── models/
 │   └── fraude-gb.pkcls                 # Modele Gradient Boosting exporte d'Orange
+├── requirements.txt
 ├── reports/
 │   ├── comparatif.md                   # Tableau comparatif des approches
 │   └── flaml.log                       # Journal JSON des essais FLAML
@@ -40,6 +41,7 @@ TP05-automl-et-low-code/
 Les scripts lisent `data/transactions.csv`, a copier depuis le TP 02 :
 
 ```powershell
+python -m pip install -r requirements.txt
 mkdir data
 Copy-Item ../TP02-pipeline-mlops-simple/data/transactions.csv data/
 python src/reference.py
@@ -79,6 +81,8 @@ python src/reference.py
 **Correction du Random Forest.** Dans le premier workflow, le F1 tombait a 0,0676 (5 fraudes trouvees sur 142). Cause : l'option `Use different set of attributes for each tree node` etait decochee ; avec un echantillonnage en racine carree, chaque arbre ne voyait que 2 colonnes sur 4, fixees pour tout l'arbre. Une fois l'option cochee, avec la meme partition et la meme graine : 111 fraudes trouvees, 17 fausses alertes, 31 oubliees, soit F1 = 0,8222. Workflow corrige : `workflows/tp5-fraude-rf-corrige.knwf` ; le premier est conserve, car le PDF le commente.
 
 ### Synthese comparative
+
+Temps humain et temps machine : voir [comparatif.md](reports/comparatif.md), avec la source de chaque valeur.
 
 | Approche | F1 classe 1 | Cout licence | Explicabilite | Export / Deploiement |
 | :--- | :---: | :---: | :--- | :--- |
