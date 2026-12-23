@@ -1,0 +1,60 @@
+{
+  "author": "Amjad AAYD",
+  "class": "5IASD1",
+  "models": {
+    "fraude-h2o": {
+      "version": "1",
+      "run_id": "349f397cd7e24e66a12076c732bd2e55",
+      "params": {
+        "outil": "h2o",
+        "max_models": "10",
+        "modele": "StackedEnsemble_AllModels_1_AutoML_1_20261029_154219"
+      },
+      "metrics": {
+        "f1": 0.8623188405797102
+      },
+      "package_bytes": 5356725
+    },
+    "fraude-flaml": {
+      "version": "1",
+      "run_id": "79f28fef72a54428829e6aaf0dd46170",
+      "params": {
+        "outil": "flaml",
+        "max_iter": "25",
+        "modele": "lgbm"
+      },
+      "metrics": {
+        "f1": 0.8359375
+      },
+      "package_bytes": 46226
+    }
+  },
+  "clients": {
+    "8102": {
+      "status": 200,
+      "response": {
+        "predictions": [
+          {
+            "predict": 1,
+            "p0": 1.2088511188834694e-05,
+            "p1": 0.9999879114888112
+          }
+        ]
+      },
+      "median_ms": 492.84374999979264,
+      "p95_ms": 526.7803000006097,
+      "calls": 50
+    },
+    "8101": {
+      "status": 200,
+      "response": {
+        "predictions": [
+          1
+        ]
+      },
+      "median_ms": 11.212299999897368,
+      "p95_ms": 30.21329999955924,
+      "calls": 50
+    }
+  }
+}

@@ -1,0 +1,18 @@
+Relance du 23/12/2026 : lignes utiles de h2o_automl.py puis flaml_automl.py
+
+H2O_cluster_version:        3.46.0.12
+H2O_cluster_allowed_cores:  32
+projet AutoML : AutoML_1_20261223_93543
+                                              model_id      auc  logloss
+   StackedEnsemble_AllModels_1_AutoML_1_20261223_93543 0.986956 0.092770
+StackedEnsemble_BestOfFamily_1_AutoML_1_20261223_93543 0.986729 0.093171
+                         GBM_1_AutoML_1_20261223_93543 0.985608 0.098493
+            GBM_grid_1_AutoML_1_20261223_93543_model_1 0.985132 0.103889
+            GBM_grid_1_AutoML_1_20261223_93543_model_2 0.984455 0.104019
+                         GBM_5_AutoML_1_20261223_93543 0.982575 0.110330
+                         GBM_2_AutoML_1_20261223_93543 0.982414 0.110291
+                         GBM_3_AutoML_1_20261223_93543 0.981199 0.114474
+modele retenu : StackedEnsemble_AllModels_1_AutoML_1_20261223_93543 | F1 test = 0.8613
+H2O_cluster_version:        3.46.0.12
+H2O_cluster_allowed_cores:  32
+modele retenu : lgbm | F1 test = 0.8359

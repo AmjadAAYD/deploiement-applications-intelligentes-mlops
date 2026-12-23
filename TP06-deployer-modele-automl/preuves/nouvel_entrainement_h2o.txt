@@ -1,0 +1,105 @@
+Checking whether there is an H2O instance running at http://127.0.0.1:54321. connected.
+--------------------------  -----------------------------
+H2O_cluster_uptime:         5 mins 11 secs
+H2O_cluster_timezone:       Africa/Casablanca
+H2O_data_parsing_timezone:  UTC
+H2O_cluster_version:        3.46.0.12
+H2O_cluster_version_age:    2 months and 18 days
+H2O_cluster_name:           amjad
+H2O_cluster_total_nodes:    1
+H2O_cluster_free_memory:    7.789 Gb
+H2O_cluster_total_cores:    32
+H2O_cluster_allowed_cores:  32
+H2O_cluster_status:         locked, healthy
+H2O_connection_url:         http://127.0.0.1:54321
+H2O_connection_proxy:       {"http": null, "https": null}
+H2O_internal_security:      False
+Python_version:             3.12.10 final
+H2O_telemetry_server:       disabled
+H2O_telemetry_client:       disabled
+--------------------------  -----------------------------
+
++------------------------------------------------------------------+
+| You are running the community edition of H2O-3 OSS.              |
+|                                                                  |
+| For commercial use, H2O-3 Secure is now recommended.             |
+| This includes production support, CVE fixes, multi-node scaling, |
+| model artifact extraction, and more.                             |
+| See h2o.ai/h2o-3/oss-vs-secure for additional details.           |
+| Contact enterprise@h2o.ai to upgrade.                            |
++------------------------------------------------------------------+
+Parse progress: |████████████████████████████████████████████████████████████████| (done) 100%
+Parse progress: |████████████████████████████████████████████████████████████████| (done) 100%
+AutoML progress: |
+16:29:37.477: AutoML: XGBoost is not available; skipping it.
+
+███████████████████████████████████████████████████████████████| (done) 100%
+projet AutoML : AutoML_1_20261029_162937
+C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+                                               model_id      auc  logloss
+   StackedEnsemble_AllModels_1_AutoML_1_20261029_162937 0.987008 0.092551
+StackedEnsemble_BestOfFamily_1_AutoML_1_20261029_162937 0.986746 0.093142
+                         GBM_1_AutoML_1_20261029_162937 0.985618 0.098490
+            GBM_grid_1_AutoML_1_20261029_162937_model_1 0.985053 0.104387
+            GBM_grid_1_AutoML_1_20261029_162937_model_2 0.984788 0.103303
+                         GBM_5_AutoML_1_20261029_162937 0.982345 0.111195
+                         GBM_2_AutoML_1_20261029_162937 0.981853 0.111569
+                         GBM_3_AutoML_1_20261029_162937 0.981419 0.114050
+stackedensemble prediction progress: |███████████████████████████████████████████| (done) 100%
+C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+modele retenu : StackedEnsemble_AllModels_1_AutoML_1_20261029_162937 | F1 test = 0.8623
+C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\mlflow\types\utils.py:440: UserWarning: Hint: Inferred schema contains integer column(s). Integer columns in Python cannot represent missing values. If your input data contains missing values at inference time, it will be encoded as floats and will cause a schema enforcement error. The best way to avoid this problem is to infer the model schema based on a realistic data sample (training dataset) that includes missing values. Alternatively, you can declare integer columns as doubles (float64) whenever these columns may have missing values. See `Handling Integers With Missing Values <https://www.mlflow.org/docs/latest/models.html#handling-integers-with-missing-values>`_ for more details.
+  warnings.warn(
+Parse progress: |████████████████████████████████████████████████████████████████| (done) 100%
+stackedensemble prediction progress: |███████████████████████████████████████████| (done) 100%
+C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\mlflow\types\utils.py:440: UserWarning: Hint: Inferred schema contains integer column(s). Integer columns in Python cannot represent missing values. If your input data contains missing values at inference time, it will be encoded as floats and will cause a schema enforcement error. The best way to avoid this problem is to infer the model schema based on a realistic data sample (training dataset) that includes missing values. Alternatively, you can declare integer columns as doubles (float64) whenever these columns may have missing values. See `Handling Integers With Missing Values <https://www.mlflow.org/docs/latest/models.html#handling-integers-with-missing-values>`_ for more details.
+  warnings.warn(
+Checking whether there is an H2O instance running at http://localhost:54321. connected.
+--------------------------  -----------------------------
+H2O_cluster_uptime:         5 mins 59 secs
+H2O_cluster_timezone:       Africa/Casablanca
+H2O_data_parsing_timezone:  UTC
+H2O_cluster_version:        3.46.0.12
+H2O_cluster_version_age:    2 months and 18 days
+H2O_cluster_name:           amjad
+H2O_cluster_total_nodes:    1
+H2O_cluster_free_memory:    7.776 Gb
+H2O_cluster_total_cores:    32
+H2O_cluster_allowed_cores:  32
+H2O_cluster_status:         locked, healthy
+H2O_connection_url:         http://localhost:54321
+H2O_connection_proxy:       {"http": null, "https": null}
+H2O_internal_security:      False
+Python_version:             3.12.10 final
+H2O_telemetry_server:       disabled
+H2O_telemetry_client:       disabled
+--------------------------  -----------------------------
+
++------------------------------------------------------------------+
+| You are running the community edition of H2O-3 OSS.              |
+|                                                                  |
+| For commercial use, H2O-3 Secure is now recommended.             |
+| This includes production support, CVE fixes, multi-node scaling, |
+| model artifact extraction, and more.                             |
+| See h2o.ai/h2o-3/oss-vs-secure for additional details.           |
+| Contact enterprise@h2o.ai to upgrade.                            |
++------------------------------------------------------------------+
+C:\Users\amjad\Desktop\Study\5IASD\Déploiement d’applications intelligentes\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+Registered model 'fraude-h2o' already exists. Creating a new version of this model...
+2026/10/29 15:30:26 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: fraude-h2o, version 2
+Created version '2' of model 'fraude-h2o'.
+🏃 View run h2o-automl-10-modeles at: http://127.0.0.1:5000/#/experiments/2/runs/603bb314dac84adb82cff92162f39c70
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+Closing connection _sid_aba4 at exit
+H2O session _sid_aba4 closed.
+Closing connection _sid_afcd at exit
+H2O session _sid_afcd closed.
