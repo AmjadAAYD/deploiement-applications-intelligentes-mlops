@@ -1,0 +1,28 @@
+preparation:
+  test_size: 0.25
+  random_state: 42
+entrainement:
+  n_estimators: 50
+  max_depth: 16
+  random_state: 42
+validation:
+  seuil_f1: 0.82
+defi:
+  taille_max_mo: 2.0
+  latence_max_ms: 16.534983333561588
+  acceleration_min: 3
+mesure:
+  repetitions: 20
+cout:
+  faux_negatif: 1000
+  faux_positif: 50
+  seuil_min: 0.05
+  seuil_max: 0.95
+  pas: 0.01
+donnees:
+  colonnes: [montant, anciennete, freq_24h, nuit, fraude]
+  montant_min_exclusif: 0
+  frequence_min: 1
+  binaires: [0, 1]
+  fraude_min: 0.01
+  fraude_max: 0.50

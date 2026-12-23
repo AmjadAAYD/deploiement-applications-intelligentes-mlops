@@ -1,0 +1,20 @@
+{
+  "base": {
+    "seuil": 0.5,
+    "cout_mad": 21750,
+    "fn": 21,
+    "fp": 15,
+    "tp": 113,
+    "tn": 1101
+  },
+  "meilleur": {
+    "seuil": 0.07,
+    "cout_mad": 10250,
+    "fn": 5,
+    "fp": 105,
+    "tp": 129,
+    "tn": 1011
+  },
+  "economie_mad": 11500,
+  "seuils_testes": 91
+}
