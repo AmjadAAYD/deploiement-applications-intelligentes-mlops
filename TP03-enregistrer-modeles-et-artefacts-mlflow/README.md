@@ -39,13 +39,17 @@ TP03-enregistrer-modeles-et-artefacts-mlflow/
 │   ├── preuves_mlflow.json             # Extraction complete des runs et alias
 │   ├── trace_rollback_relance.txt      # Retour arriere v2 -> v1, rejoue le 23/12/2026
 │   └── traces_http.txt                 # Reponses completes HTTP 200 et HTTP 400
-├── captures/                           # 7 captures reelles (MLflow, registre, HTTP)
+├── requirements.txt
+├── captures/                           # 7 captures (MLflow, registre, HTTP)
+│   └── relance/                        # curl et retour arriere dans PowerShell (23/12/2026)
 └── Compte_Rendu_TP03_Amjad_AAYD.pdf    # Compte rendu avec captures
 ```
 
 Entrainement (deux arguments : nombre d'arbres et profondeur ; donnees v1 du TP 02) :
 
 ```powershell
+python -m pip install -r requirements.txt
+$env:MLFLOW_TRACKING_URI = "http://127.0.0.1:5000"
 mkdir data
 Copy-Item ../TP02-pipeline-mlops-simple/data/transactions.csv data/
 python src/train_complet.py 500 16
@@ -111,6 +115,12 @@ Experience MLflow : `tp3-registre` (`data/transactions.csv`, split 75 % / 25 %, 
 ### Preuves des appels HTTP 200 et HTTP 400
 
 ![Reponses HTTP valide et invalide](captures/05_http_tests.jpg)
+
+Les memes appels avec `curl.exe`, puis le retour arriere, relances le 23/12/2026 dans PowerShell :
+
+![curl : 200 puis 400 SCHEMA_ENFORCEMENT_FAILED](captures/relance/appels_http.png)
+
+![Retour arriere : version 1, 2, puis 1](captures/relance/rollback.png)
 
 ---
 
