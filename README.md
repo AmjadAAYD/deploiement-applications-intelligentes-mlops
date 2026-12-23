@@ -60,6 +60,7 @@ Quelques règles suivies dans ce dépôt :
 - **Pas de gros binaires** : `model.pkl` et `model.skops` ne sont pas versionnés, les scripts les recréent à partir des CSV (`data/transactions.csv`, `data/brut/medicaments.csv`). Exceptions : les workflows demandés par le TP05 (`fraude-tp5.ows`, `tp5-fraude.knwf`) et le TP08 (`explication-tp8.ows`).
 - **Modèle non versionné** : [`outils/generer_modele.py`](./outils/generer_modele.py) recrée la forêt de référence attendue par les TP08 à TP11.
 - **Historique** : les TP ont été faits dans un dépôt de travail séparé, puis regroupés ici. L'historique Git de ce dépôt a été remis à plat le 23/12/2026, donc les dates de commit ne sont pas les dates des TP. Les commits cités dans les comptes rendus (`77db991`, `8dc03eb`, `0e3b3f8`) sont ceux du dépôt de travail.
+- **Installation** : chaque TP a son `requirements.txt` (dans `fraude-api/`, `tp10-api/` et `api/` pour les TP09 à TP11), avec les versions utilisées. Python 3.12.
 - **Relances du 23/12/2026** : plusieurs étapes ont été rejouées ce jour-là. Leurs captures et journaux portent la mention « relance ». Les messages d'information de MLflow sont retirés de deux journaux (TP06 et TP08).
 - **Captures** : elles sont dans `captures/` et reprises dans les `README.md` et les PDF.
 
