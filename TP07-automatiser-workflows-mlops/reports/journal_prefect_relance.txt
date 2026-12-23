@@ -1,0 +1,42 @@
+00:13:43.641 | INFO    | Task run 'rejouer_pipeline-c36' - Finished in state Completed()
+00:13:43.649 | INFO    | Task run 'lire_metriques-508' - Finished in state Completed()
+00:13:43.656 | INFO    | Task run 'valider-43c' - F1 0.8636 >= 0.82 : modele accepte
+00:13:43.660 | INFO    | Task run 'valider-43c' - Finished in state Completed()
+00:13:43.666 | INFO    | Task run 'notifier-bcd' - NOTIFICATION equipe : nouveau modele F1=0.8636
+00:13:43.670 | INFO    | Task run 'notifier-bcd' - Finished in state Completed()
+00:13:43.711 | INFO    | Flow run 'optimistic-catfish' - Finished in state Completed()
+00:13:59.730 | ERROR   | Task run 'valider-e6e' - Finished in state Failed('Task run encountered an exception ValueError: F1 0.2013 < seuil 0.82 : modele refuse')
+00:13:59.733 | ERROR   | Flow run 'rugged-jellyfish' - Encountered exception during execution: ValueError('F1 0.2013 < seuil 0.82 : modele refuse')
+00:13:59.779 | INFO    | Flow run 'rugged-jellyfish' - Finished in state Failed('Flow run encountered an exception: ValueError: F1 0.2013 < seuil 0.82 : modele refuse')
+00:14:11.983 | INFO    | Task run 'notifier-6fa' - NOTIFICATION equipe : nouveau modele F1=0.8636
+00:14:11.986 | INFO    | Task run 'notifier-6fa' - Finished in state Completed()
+00:14:12.014 | INFO    | Flow run 'fearless-caracara' - Finished in state Completed()
+Flow run finished successfully in 'Completed'.
+Discovered type 'process' for work pool 'pool-tp'.
+Worker 'ProcessWorker f29fd2d2-23f7-4d0d-a474-bfbd62cdae28' started!
+00:14:19.545 | INFO    | prefect.flow_runs.worker - Worker 'ProcessWorker f29fd2d2-23f7-4d0d-a474-bfbd62cdae28' submitting flow run '581284d3-f011-4740-a5e5-0bff668210bd'
+00:14:20.457 | INFO    | prefect.flow_runs.worker - Flow run 'prophetic-poodle' submitted to infrastructure
+00:14:24.284 | INFO    | Flow run 'prophetic-poodle' - Running 1 deployment pull step(s)
+00:14:24.295 | INFO    | Flow run 'prophetic-poodle' - Executing deployment step: set_working_directory
+00:14:24.957 | INFO    | Flow run 'prophetic-poodle' - Deployment step 'set_working_directory' completed successfully in 0.66 seconds
+00:14:25.274 | INFO    | Flow run 'prophetic-poodle' - All deployment steps completed successfully
+00:14:29.480 | INFO    | Flow run 'prophetic-poodle' - Beginning flow run 'prophetic-poodle' for flow 'reentrainement-fraude'
+00:14:29.492 | INFO    | Flow run 'prophetic-poodle' - View at http://127.0.0.1:4200/runs/flow-run/581284d3-f011-4740-a5e5-0bff668210bd
+00:14:32.147 | INFO    | Task run 'valider-25a' - F1 0.8636 >= 0.82 : modele accepte
+00:14:32.151 | INFO    | Task run 'valider-25a' - Finished in state Completed()
+00:14:32.157 | INFO    | Task run 'notifier-877' - NOTIFICATION equipe : nouveau modele F1=0.8636
+00:14:32.160 | INFO    | Task run 'notifier-877' - Finished in state Completed()
+00:14:32.210 | INFO    | Flow run 'prophetic-poodle' - Finished in state Completed()
+00:20:30.787 | INFO    | prefect.flow_runs.worker - Worker 'ProcessWorker f29fd2d2-23f7-4d0d-a474-bfbd62cdae28' submitting flow run '4e421e77-7cd4-4876-b7d9-44fb20981f11'
+00:20:31.731 | INFO    | prefect.flow_runs.worker - Flow run 'serious-gaur' submitted to infrastructure
+00:20:35.967 | INFO    | Flow run 'serious-gaur' - Running 1 deployment pull step(s)
+00:20:35.982 | INFO    | Flow run 'serious-gaur' - Executing deployment step: set_working_directory
+00:20:36.889 | INFO    | Flow run 'serious-gaur' - Deployment step 'set_working_directory' completed successfully in 0.90 seconds
+00:20:37.273 | INFO    | Flow run 'serious-gaur' - All deployment steps completed successfully
+00:20:41.907 | INFO    | Flow run 'serious-gaur' - Beginning flow run 'serious-gaur' for flow 'reentrainement-fraude'
+00:20:41.922 | INFO    | Flow run 'serious-gaur' - View at http://127.0.0.1:4200/runs/flow-run/4e421e77-7cd4-4876-b7d9-44fb20981f11
+00:20:44.576 | INFO    | Task run 'valider-e72' - F1 0.8636 >= 0.82 : modele accepte
+00:20:44.581 | INFO    | Task run 'valider-e72' - Finished in state Completed()
+00:20:44.589 | INFO    | Task run 'notifier-f53' - NOTIFICATION equipe : nouveau modele F1=0.8636
+00:20:44.595 | INFO    | Task run 'notifier-f53' - Finished in state Completed()
+00:20:44.656 | INFO    | Flow run 'serious-gaur' - Finished in state Completed()

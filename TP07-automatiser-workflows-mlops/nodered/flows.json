@@ -1,0 +1,333 @@
+[
+    {
+        "id": "7cd42dbb2e2d1ba5",
+        "type": "tab",
+        "label": "Réentraîner d'un clic",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "f170f9415b14226c",
+        "type": "tab",
+        "label": "Surveiller le modèle",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "e517a45c73f7faab",
+        "type": "inject",
+        "z": "7cd42dbb2e2d1ba5",
+        "name": "Lancer le réentraînement",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 200,
+        "wires": [
+            [
+                "c5da34f82ca22b0e"
+            ]
+        ]
+    },
+    {
+        "id": "c5da34f82ca22b0e",
+        "type": "http request",
+        "z": "7cd42dbb2e2d1ba5",
+        "name": "Prefect : créer une exécution",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:4200/api/deployments/af94e46b-9339-4171-a535-d78dfcf88ee4/create_flow_run",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 300,
+        "y": 280,
+        "wires": [
+            [
+                "c7ba312bd4b2b478"
+            ]
+        ]
+    },
+    {
+        "id": "c7ba312bd4b2b478",
+        "type": "change",
+        "z": "7cd42dbb2e2d1ba5",
+        "name": "Résumé",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "'Exécution ' & payload.name & ' créée, état : ' & payload.state.name",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 300,
+        "y": 380,
+        "wires": [
+            [
+                "9e8445f25caf44d1"
+            ]
+        ]
+    },
+    {
+        "id": "9e8445f25caf44d1",
+        "type": "debug",
+        "z": "7cd42dbb2e2d1ba5",
+        "name": "Réponse de Prefect",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 340,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "39782b712097d21e",
+        "type": "inject",
+        "z": "f170f9415b14226c",
+        "name": "Toutes les 10 s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "10",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"dataframe_records\":[{\"montant\":8500.0,\"anciennete\":3,\"freq_24h\":9,\"nuit\":1}]}",
+        "payloadType": "json",
+        "x": 200,
+        "y": 180,
+        "wires": [
+            [
+                "83ba3a327b1d1a51"
+            ]
+        ]
+    },
+    {
+        "id": "83ba3a327b1d1a51",
+        "type": "http request",
+        "z": "f170f9415b14226c",
+        "name": "Modèle : /invocations",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:8101/invocations",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 320,
+        "y": 280,
+        "wires": [
+            [
+                "8ed9986b287241e0"
+            ]
+        ]
+    },
+    {
+        "id": "8ed9986b287241e0",
+        "type": "switch",
+        "z": "f170f9415b14226c",
+        "name": "Fraude prédite ?",
+        "property": "payload.predictions[0]",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "1",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "0",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 300,
+        "y": 380,
+        "wires": [
+            [
+                "734934aed5552aa4"
+            ],
+            [
+                "0a8315e2ad1f4bef"
+            ]
+        ]
+    },
+    {
+        "id": "734934aed5552aa4",
+        "type": "change",
+        "z": "f170f9415b14226c",
+        "name": "Message d'alerte",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "Transaction suspecte : 8500 MAD la nuit",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 350,
+        "y": 480,
+        "wires": [
+            [
+                "e436d1be0507a603"
+            ]
+        ]
+    },
+    {
+        "id": "e436d1be0507a603",
+        "type": "debug",
+        "z": "f170f9415b14226c",
+        "name": "Alerte fraude",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 450,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "0a8315e2ad1f4bef",
+        "type": "debug",
+        "z": "f170f9415b14226c",
+        "name": "Transaction normale",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 540,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "970053071945476e",
+        "type": "catch",
+        "z": "f170f9415b14226c",
+        "name": "Erreur d'appel",
+        "scope": [
+            "83ba3a327b1d1a51"
+        ],
+        "uncaught": false,
+        "x": 230,
+        "y": 660,
+        "wires": [
+            [
+                "98ce68ac8c750921"
+            ]
+        ]
+    },
+    {
+        "id": "98ce68ac8c750921",
+        "type": "change",
+        "z": "f170f9415b14226c",
+        "name": "Horodater l'incident",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "$now() & ' ALERTE service du modele indisponible : ' & error.message",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 470,
+        "y": 660,
+        "wires": [
+            [
+                "70b27bb75599180b",
+                "53c2cc3e3c070026"
+            ]
+        ]
+    },
+    {
+        "id": "70b27bb75599180b",
+        "type": "debug",
+        "z": "f170f9415b14226c",
+        "name": "Alerte service",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 780,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "53c2cc3e3c070026",
+        "type": "file",
+        "z": "f170f9415b14226c",
+        "name": "Journal des incidents",
+        "filename": "C:\\Users\\amjad\\Desktop\\Study\\5IASD\\Déploiement d’applications intelligentes\\tp-mlops\\reports\\alertes.log",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 800,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    }
+]
