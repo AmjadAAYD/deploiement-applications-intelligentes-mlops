@@ -2,7 +2,8 @@
 
 **Module :** Deploiement d'applications intelligentes (MLOps)  
 **Auteur :** Amjad AAYD (5IASD1, EMSI Rabat, travail individuel)  
-**Compte rendu PDF :** [Compte_Rendu_TP01_Amjad_AAYD.pdf](./Compte_Rendu_TP01_Amjad_AAYD.pdf)
+**Compte rendu PDF :** [Compte_Rendu_TP01_Amjad_AAYD.pdf](./Compte_Rendu_TP01_Amjad_AAYD.pdf) (une page)  
+**Annexe :** [Annexe_TP01_version_detaillee.pdf](./Annexe_TP01_version_detaillee.pdf) (6 pages, avec les captures)
 
 ---
 
@@ -27,7 +28,9 @@ TP01-decouverte-boite-a-outils-mlops/
 │   ├── transactions.csv                 # Jeu de 5 000 transactions (85 902 octets)
 │   └── transactions.csv.dvc             # Pointeur DVC (102 octets, MD5 cf9f6f86...)
 ├── captures/                            # Captures MLflow (comparaison, F1, registre)
-└── Compte_Rendu_TP01_Amjad_AAYD.pdf     # Compte rendu avec captures
+├── requirements.txt
+├── Compte_Rendu_TP01_Amjad_AAYD.pdf     # Compte rendu d'une page : les cinq reponses
+└── Annexe_TP01_version_detaillee.pdf    # Version longue avec captures et references
 ```
 
 Dans le depot de travail, le CSV etait ignore par Git et seul le pointeur `.dvc` etait suivi. Il est ajoute ici, avec ses octets d'origine, pour pouvoir relancer le TP sans acces au stockage DVC local.
@@ -35,6 +38,7 @@ Dans le depot de travail, le CSV etait ignore par Git et seul le pointeur `.dvc`
 Commandes principales (Windows PowerShell, serveur MLflow actif sur `http://127.0.0.1:5000`) :
 
 ```powershell
+python -m pip install -r requirements.txt
 mlflow server --host 127.0.0.1 --port 5000
 .\run_tp1.ps1
 ```
