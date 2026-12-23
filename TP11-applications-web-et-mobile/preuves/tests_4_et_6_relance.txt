@@ -1,0 +1,22 @@
+Test 4 : API arretee
+-- console du navigateur
+console error Failed to load resource: net::ERR_CONNECTION_REFUSED
+-- ecran
+Pas de connexion au service.
+
+Test 6 : API demarree sans ORIGINES_WEB
+-- console du navigateur
+console error Access to fetch at 'http://localhost:8000/v1/predict' from origin 'http://localhost:8081' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+console error Failed to load resource: net::ERR_FAILED
+-- ecran
+Pas de connexion au service.
+-- journal de l'API
+2026-12-23 00:27:42,980 INFO origines web autorisees (CORS) : AUCUNE
+INFO:     127.0.0.1:63543 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+
+Apres ajout de http://localhost:8081 dans ORIGINES_WEB
+-- journal de l'API
+2026-12-23 00:23:07,449 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+INFO:     127.0.0.1:58056 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+2026-12-23 00:23:10,161 INFO prediction id=8f79d505 version=1.0.0 proba=0.8899 duree_ms=94.5
+INFO:     127.0.0.1:58056 - "POST /v1/predict HTTP/1.1" 200 OK

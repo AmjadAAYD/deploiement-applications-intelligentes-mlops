@@ -1,0 +1,21 @@
+2026-12-23 08:25:11,465 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     172.17.0.1:54974 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:54990 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55004 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+2026-12-23 08:26:00,485 INFO prediction id=5a5ebcad version=1.0.0 proba=0.8899 duree_ms=57.8
+INFO:     172.17.0.1:58124 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:58140 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.17.0.1:58124 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+2026-12-23 08:35:28,952 INFO prediction id=cdce95f8 version=1.0.0 proba=0.8899 duree_ms=28.3
+INFO:     172.17.0.1:54792 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41434 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Entity
+2026-12-23 08:36:40,403 INFO prediction id=b264c9d0 version=1.0.0 proba=0.8899 duree_ms=23.4
+INFO:     172.17.0.1:39018 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [1]
