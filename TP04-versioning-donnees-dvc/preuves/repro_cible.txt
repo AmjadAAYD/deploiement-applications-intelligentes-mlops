@@ -1,0 +1,20 @@
+'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+> python src/entrainer.py
+entrainement : modele ecrit dans models/model.pkl
+Updating lock file 'dvc.lock'
+
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : {'f1': 0.8259, 'precision': 0.9027, 'recall': 0.7612}
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+	git add dvc.lock
+
+To enable auto staging, run:
+
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.

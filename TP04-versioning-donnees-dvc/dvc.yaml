@@ -1,0 +1,22 @@
+﻿stages:
+  preparer:
+    # Rebuild the train/test files when preparation inputs change.
+    cmd: python src/preparer.py
+    deps: [src/preparer.py, data/transactions.csv]
+    params: [preparation.test_size, preparation.random_state]
+    outs: [data/prepare]
+
+  entrainer:
+    # Rebuild the model when training data, code or hyperparameters change.
+    cmd: python src/entrainer.py
+    deps: [src/entrainer.py, data/prepare]
+    params: [entrainement.n_estimators, entrainement.max_depth]
+    outs: [models/model.pkl]
+
+  evaluer:
+    # Recalculate metrics when the model or evaluation inputs change.
+    cmd: python src/evaluer.py
+    deps: [src/evaluer.py, models/model.pkl, data/prepare]
+    metrics:
+      - reports/metrics.json:
+          cache: false

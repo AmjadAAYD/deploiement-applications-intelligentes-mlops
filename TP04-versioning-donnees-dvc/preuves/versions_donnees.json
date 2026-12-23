@@ -1,0 +1,14 @@
+{
+  "branch": "master",
+  "v1": {
+    "md5": "cf9f6f86c141e7df32c61715c493483f",
+    "bytes": 85902,
+    "first_row": "493.42,4,3,0,0"
+  },
+  "v2": {
+    "md5": "21e203794a21e494f757ce4d886c6265",
+    "bytes": 86374,
+    "first_row": "641.45,4,3,0,0"
+  },
+  "rollback_verified": true
+}

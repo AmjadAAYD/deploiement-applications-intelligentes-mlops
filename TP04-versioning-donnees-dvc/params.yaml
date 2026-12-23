@@ -1,0 +1,11 @@
+preparation:
+  test_size: 0.25
+  random_state: 42
+entrainement:
+  n_estimators: 600
+  max_depth: 20
+validation:
+  seuil_f1: 0.82
+defi:
+  taille_max_mo: 2.0
+  latence_max_ms: 15.8

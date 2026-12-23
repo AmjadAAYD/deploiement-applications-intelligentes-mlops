@@ -1,0 +1,24 @@
+> git log --oneline --decorate
+8225c80 (HEAD -> master, tag: v3) pipeline DVC complet
+7eb5212 (tag: v2) data: jeu de donnees v2
+998883a (tag: v1) data: jeu de donnees v1
+f99db19 init DVC
+4c82dba depot TP04
+
+> dvc exp show --only-changed --md
+| Experiment                     | Created   | f1     | precision   | recall   | entrainement.n_estimators   | entrainement.max_depth   | models\model.pkl                 |
+|--------------------------------|-----------|--------|-------------|----------|-----------------------------|--------------------------|----------------------------------|
+| workspace                      | -         | 0.8259 | 0.9027      | 0.7612   | 60                          | 6                        | 7f24dc09368fae7584e3b2960fb19a31 |
+| master                         | 12:39 AM  | 0.8259 | 0.9027      | 0.7612   | 60                          | 6                        | 7f24dc09368fae7584e3b2960fb19a31 |
+| ├── 977346f [trees600_depth20] | 12:40 AM  | 0.8593 | 0.876       | 0.8433   | 600                         | 20                       | 7a918c34f06618ec345d3123cc718c36 |
+| ├── 8ec1a0c [depth16]          | 12:40 AM  | 0.8626 | 0.8828      | 0.8433   | 60                          | 16                       | cc2de8c746b5e5d1ae8d4076677029e8 |
+| └── d7d18ae [depth8]           | 12:40 AM  | 0.8638 | 0.9024      | 0.8284   | 60                          | 8                        | 8e375159cd8c610107d398f0b006cda2 |
+
+
+> dvc metrics show
+Path                  f1      precision    recall
+reports\metrics.json  0.8259  0.9027       0.7612
+
+> MD5 de data/transactions.csv (depot puis clone)
+21e203794a21e494f757ce4d886c6265 *data/transactions.csv
+21e203794a21e494f757ce4d886c6265 *../TP04-collegue/data/transactions.csv
