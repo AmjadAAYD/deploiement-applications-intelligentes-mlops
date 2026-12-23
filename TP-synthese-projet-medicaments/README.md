@@ -46,6 +46,8 @@ python -m mlflow server --backend-store-uri sqlite:///mlflow.db --serve-artifact
 python pipeline.py
 ```
 
+Testees le 23/12/2026 dans un environnement vierge (Python 3.12, `pip`) : F1 = 0,794674 accepte ; avec `configs/faible.yaml`, F1 = 0,736766 refuse, code de sortie 2.
+
 ---
 
 ## 3. Resultats mesures (Phases A a D et bonus)
