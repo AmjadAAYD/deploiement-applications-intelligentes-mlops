@@ -1,0 +1,7 @@
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+17:26:46 {'v1.0': 22} pods: 4 erreurs: 0
+17:26:48 {'v1.0': 22} pods: 4 erreurs: 0
+17:26:50 {'v1.0': 24} pods: 4 erreurs: 0
+reponses par pod : {'fraude-api-7c4cc77476-lfkk9': 20, 'fraude-api-7c4cc77476-bmpmn': 13, 'fraude-api-7c4cc77476-c7wmd': 16, 'fraude-api-7c4cc77476-9bxpd': 19}
+pod "client" deleted from default namespace

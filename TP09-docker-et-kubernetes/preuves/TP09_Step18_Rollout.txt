@@ -1,0 +1,24 @@
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+17:28:23 {'v1.0': 22} pods: 2 erreurs: 0
+17:28:25 {'v1.0': 22} pods: 2 erreurs: 0
+17:28:27 {'v1.0': 23} pods: 2 erreurs: 0
+17:28:29 {'v1.0': 23} pods: 2 erreurs: 0
+17:28:31 {'v1.0': 20} pods: 2 erreurs: 0
+17:28:33 {'v1.0': 20} pods: 2 erreurs: 0
+17:28:35 {'v1.0': 24} pods: 2 erreurs: 0
+17:28:38 {'v1.0': 19, 'v2.0': 3} pods: 3 erreurs: 0
+17:28:40 {'v2.0': 10, 'v1.0': 12} pods: 2 erreurs: 0
+17:28:42 {'v1.0': 10, 'v2.0': 13} pods: 2 erreurs: 0
+17:28:44 {'v1.0': 13, 'v2.0': 10} pods: 2 erreurs: 0
+17:28:46 {'v2.0': 14, 'v1.0': 9} pods: 2 erreurs: 0
+17:28:48 {'v1.0': 13, 'v2.0': 9} pods: 2 erreurs: 0
+17:28:50 {'v1.0': 6, 'v2.0': 16} pods: 3 erreurs: 0
+17:28:52 {'v2.0': 23} pods: 2 erreurs: 0
+17:28:54 {'v2.0': 22} pods: 2 erreurs: 0
+17:28:56 {'v2.0': 22} pods: 2 erreurs: 0
+17:28:58 {'v2.0': 23} pods: 2 erreurs: 0
+17:29:00 {'v2.0': 23} pods: 2 erreurs: 0
+17:29:02 {'v2.0': 24} pods: 2 erreurs: 0
+reponses par pod : {'fraude-api-7c4cc77476-lfkk9': 137, 'fraude-api-7c4cc77476-bmpmn': 99, 'fraude-api-6f8c4cbc9-zvp8d': 129, 'fraude-api-6f8c4cbc9-rn7wb': 83}
+pod "client" deleted from default namespace
