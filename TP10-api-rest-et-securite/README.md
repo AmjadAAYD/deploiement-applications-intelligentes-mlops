@@ -52,6 +52,15 @@ python ../../outils/generer_modele.py .
 python -m pytest -q
 ```
 
+Pour la version securisee (cle et certificat locaux, jamais dans Git) :
+
+```powershell
+python -c "import secrets; open('.env', 'w').write('API_KEY=' + secrets.token_urlsafe(32))"
+New-Item -ItemType Directory -Force certs | Out-Null
+python -m trustme -d certs
+uvicorn api.main_securisee:app --port 8443 --env-file .env --ssl-certfile certs/server.pem --ssl-keyfile certs/server.key
+```
+
 ---
 
 ## 3. Resultats mesures
@@ -108,6 +117,26 @@ Image reconstruite sans cache le 23/12/2026 (79 s) : 401 sans cle, 200 et 0,8899
 ![Conteneur root vs USER app](captures/TP10_Etape15_Conteneurs_Privileges.png)
 
 ![Comparaison des journaux serveur](captures/TP10_Etape16_Journaux.png)
+
+### Attaques relancees le 23/12/2026 (fenetres PowerShell completes)
+
+Memes resultats que pendant le TP. Seule difference : la trace d'erreur du brouillon fait 5 252 caracteres au lieu de 6 884, car elle contient les chemins et les bibliotheques du poste.
+
+![Etape 9 : espion en HTTP puis en HTTPS](captures/relance/09_espion.png)
+
+![Etape 10 : cle trouvee au 11e essai, puis 14 refus](captures/relance/10_dictionnaire.png)
+
+![Etape 11 : cle visible dans l'image du brouillon, absente de l'image securisee](captures/relance/11_secrets.png)
+
+![Etape 12 : entrees piegees](captures/relance/12_entrees_piegees.png)
+
+![Etape 13 : 100 acceptees, puis 60 acceptees et 40 refusees](captures/relance/13_inondation.png)
+
+![Etape 14 : trace complete, puis erreur 422 courte](captures/relance/14_erreurs.png)
+
+![Etape 15 : root contre app](captures/relance/15_privileges.png)
+
+Journaux complets de cette relance : [brouillon](preuves/etape16_journal_brouillon_relance.txt) et [version securisee](preuves/etape16_journal_securisee_relance.txt).
 
 ---
 

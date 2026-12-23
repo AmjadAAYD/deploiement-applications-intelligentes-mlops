@@ -3,3 +3,5 @@ pytest
 httpx
 flask
 requests
+python-dotenv
+trustme

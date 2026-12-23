@@ -1,0 +1,1154 @@
+INFO:     Started server process [27168]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50951 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+2026-12-23 09:20:30,542 INFO cle=admin donnees={'montant': -5000, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+2026-12-23 09:20:30,548 INFO cle=admin donnees={'montant': 'abc', 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:50952 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50953 - "POST /v1/predict HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 411, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\applications.py", line 1199, in __call__
+    await self._native_telemetry(
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_asgi.py", line 429, in __call__
+    await app(
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\routing.py", line 697, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 2811, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 1330, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\routing.py", line 303, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 166, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 152, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 745, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 374, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\depot\TP10-api-rest-et-securite\tp10-api\api\brouillon.py", line 22, in predict
+    p = float(modele.predict_proba(X)[0, 1])
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\ensemble\_forest.py", line 945, in predict_proba
+    X = self._validate_X_predict(X)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\ensemble\_forest.py", line 615, in _validate_X_predict
+    X = validate_data(
+        ^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\utils\validation.py", line 3041, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\utils\validation.py", line 1038, in check_array
+    array = _asarray_with_order(array, order=order, dtype=dtype, xp=xp)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\utils\_array_api.py", line 983, in _asarray_with_order
+    array = numpy.asarray(array, order=order, dtype=dtype)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\pandas\core\generic.py", line 1985, in __array__
+    arr = np.asarray(values, dtype=dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: could not convert string to float: 'abc'
+2026-12-23 09:20:32,488 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:55066 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50667 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+2026-12-23 09:20:32,743 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 7}
+INFO:     127.0.0.1:53001 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61458 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+2026-12-23 09:20:34,816 INFO cle=admin donnees={'montant': 1e+300, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\pandas\core\generic.py:1985: RuntimeWarning: overflow encountered in cast
+  arr = np.asarray(values, dtype=dtype)
+INFO:     127.0.0.1:51120 - "POST /v1/predict HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 411, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\applications.py", line 1199, in __call__
+    await self._native_telemetry(
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_asgi.py", line 429, in __call__
+    await app(
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\routing.py", line 697, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 2811, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 1330, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\routing.py", line 303, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 166, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 152, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 745, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 374, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\depot\TP10-api-rest-et-securite\tp10-api\api\brouillon.py", line 22, in predict
+    p = float(modele.predict_proba(X)[0, 1])
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\ensemble\_forest.py", line 945, in predict_proba
+    X = self._validate_X_predict(X)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\ensemble\_forest.py", line 615, in _validate_X_predict
+    X = validate_data(
+        ^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\utils\validation.py", line 3041, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\utils\validation.py", line 1090, in check_array
+    _assert_all_finite(
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\utils\validation.py", line 137, in _assert_all_finite
+    _assert_all_finite_element_wise(
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\utils\validation.py", line 186, in _assert_all_finite_element_wise
+    raise ValueError(msg_err)
+ValueError: Input X contains infinity or a value too large for dtype('float32').
+INFO:     127.0.0.1:60676 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+2026-12-23 09:20:36,878 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1, 'role': 'admin'}
+INFO:     127.0.0.1:60678 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60682 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+2026-12-23 09:20:38,993 INFO cle=admin donnees={'montant': 'abc', 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:60684 - "POST /v1/predict HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 411, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\applications.py", line 1199, in __call__
+    await self._native_telemetry(
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_asgi.py", line 429, in __call__
+    await app(
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\routing.py", line 697, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 2811, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 1330, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\routing.py", line 303, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 166, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 152, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 745, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 374, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\depot\TP10-api-rest-et-securite\tp10-api\api\brouillon.py", line 22, in predict
+    p = float(modele.predict_proba(X)[0, 1])
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\ensemble\_forest.py", line 945, in predict_proba
+    X = self._validate_X_predict(X)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\ensemble\_forest.py", line 615, in _validate_X_predict
+    X = validate_data(
+        ^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\utils\validation.py", line 3041, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\utils\validation.py", line 1038, in check_array
+    array = _asarray_with_order(array, order=order, dtype=dtype, xp=xp)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\utils\_array_api.py", line 983, in _asarray_with_order
+    array = numpy.asarray(array, order=order, dtype=dtype)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\pandas\core\generic.py", line 1985, in __array__
+    arr = np.asarray(values, dtype=dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: could not convert string to float: 'abc'
+INFO:     127.0.0.1:56838 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+2026-12-23 09:20:41,048 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4}
+INFO:     127.0.0.1:64893 - "POST /v1/predict HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 411, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\applications.py", line 1199, in __call__
+    await self._native_telemetry(
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_asgi.py", line 429, in __call__
+    await app(
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\routing.py", line 697, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 2811, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 1330, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\routing.py", line 303, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 166, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 152, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 745, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 374, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\depot\TP10-api-rest-et-securite\tp10-api\api\brouillon.py", line 21, in predict
+    X = pd.DataFrame([donnees])[["montant", "anciennete", "freq_24h", "nuit"]]
+        ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\pandas\core\frame.py", line 4336, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\pandas\core\indexes\base.py", line 6557, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\pandas\core\indexes\base.py", line 6609, in _raise_if_missing
+    raise KeyError(f"{not_found} not in index")
+KeyError: "['nuit'] not in index"
+INFO:     127.0.0.1:64490 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:50562 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:64851 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:62369 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+2026-12-23 09:20:50,934 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:62371 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,258 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,279 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,298 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,321 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,341 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,359 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,387 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,406 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,426 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,455 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,478 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,499 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,520 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,541 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,566 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,591 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,620 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,639 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,671 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,686 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,712 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,734 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,750 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,774 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,795 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,815 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,836 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,848 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,876 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,896 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,917 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,937 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,960 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:04,979 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,005 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,027 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,055 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,076 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,097 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,121 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,139 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,157 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,181 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,202 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,223 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,250 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,276 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,296 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,314 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,336 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,358 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,378 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,399 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,423 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,442 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,465 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,486 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,505 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,529 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,548 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,569 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,592 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,610 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,632 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,663 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,679 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,701 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,722 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,745 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,768 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,790 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,808 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,828 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,854 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,875 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,894 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,914 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,936 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,957 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:05,977 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:06,000 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:06,023 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:06,040 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:06,068 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:06,093 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:06,117 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:06,140 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:06,159 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:06,184 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:06,215 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:06,246 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:06,274 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:06,295 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:06,314 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:06,336 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:06,355 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:06,377 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:06,393 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:06,416 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:06,435 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65073 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:43,354 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:43,389 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:43,421 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:43,457 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:43,489 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:43,520 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:43,553 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:43,583 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:43,614 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:43,648 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:43,684 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:43,716 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:43,748 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:43,783 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:43,816 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:43,846 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:43,882 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:43,916 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:43,949 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:43,988 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,025 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,057 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,089 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,120 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,152 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,190 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,223 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,256 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,288 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,319 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,352 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,384 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,416 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,449 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,481 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,513 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,542 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,573 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,605 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,636 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,668 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,703 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,736 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,767 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,877 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,910 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,945 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:44,978 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,015 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,047 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,078 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,110 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,143 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,177 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,206 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,239 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,271 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,304 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,338 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,373 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,406 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,438 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,473 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,507 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,540 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,580 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,614 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,651 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,683 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,719 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,754 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,787 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,822 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,854 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,890 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,923 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,956 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:45,990 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,024 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,057 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,092 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,125 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,160 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,191 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,224 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,255 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,290 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,322 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,357 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,394 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,426 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,458 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,489 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,524 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,557 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,589 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,624 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,659 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,690 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:46,725 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57024 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63658 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53559 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+2026-12-23 09:23:02,089 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:53562 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53563 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53565 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53569 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53573 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53575 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53577 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:56905 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58625 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+2026-12-23 09:23:19,391 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:58627 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:24:00,501 INFO cle=admin donnees={'montant': 'abc', 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+2026-12-23 09:24:00,503 INFO cle=admin donnees={'montant': -5000, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:65423 - "POST /v1/predict HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 411, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\applications.py", line 1199, in __call__
+    await self._native_telemetry(
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_asgi.py", line 429, in __call__
+    await app(
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\routing.py", line 697, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 2811, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 1330, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\routing.py", line 303, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 166, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 152, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 745, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 374, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\depot\TP10-api-rest-et-securite\tp10-api\api\brouillon.py", line 22, in predict
+    p = float(modele.predict_proba(X)[0, 1])
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\ensemble\_forest.py", line 945, in predict_proba
+    X = self._validate_X_predict(X)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\ensemble\_forest.py", line 615, in _validate_X_predict
+    X = validate_data(
+        ^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\utils\validation.py", line 3041, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\utils\validation.py", line 1038, in check_array
+    array = _asarray_with_order(array, order=order, dtype=dtype, xp=xp)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\utils\_array_api.py", line 983, in _asarray_with_order
+    array = numpy.asarray(array, order=order, dtype=dtype)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\pandas\core\generic.py", line 1985, in __array__
+    arr = np.asarray(values, dtype=dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: could not convert string to float: 'abc'
+INFO:     127.0.0.1:65424 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:24:02,584 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 7}
+INFO:     127.0.0.1:65428 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:24:04,632 INFO cle=admin donnees={'montant': 1e+300, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\pandas\core\generic.py:1985: RuntimeWarning: overflow encountered in cast
+  arr = np.asarray(values, dtype=dtype)
+INFO:     127.0.0.1:57942 - "POST /v1/predict HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 411, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\applications.py", line 1199, in __call__
+    await self._native_telemetry(
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_asgi.py", line 429, in __call__
+    await app(
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\routing.py", line 697, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 2811, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 1330, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\routing.py", line 303, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 166, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 152, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 745, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 374, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\depot\TP10-api-rest-et-securite\tp10-api\api\brouillon.py", line 22, in predict
+    p = float(modele.predict_proba(X)[0, 1])
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\ensemble\_forest.py", line 945, in predict_proba
+    X = self._validate_X_predict(X)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\ensemble\_forest.py", line 615, in _validate_X_predict
+    X = validate_data(
+        ^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\utils\validation.py", line 3041, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\utils\validation.py", line 1090, in check_array
+    _assert_all_finite(
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\utils\validation.py", line 137, in _assert_all_finite
+    _assert_all_finite_element_wise(
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\utils\validation.py", line 186, in _assert_all_finite_element_wise
+    raise ValueError(msg_err)
+ValueError: Input X contains infinity or a value too large for dtype('float32').
+2026-12-23 09:24:06,682 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1, 'role': 'admin'}
+INFO:     127.0.0.1:57944 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:24:08,728 INFO cle=admin donnees={'montant': 'abc', 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:57946 - "POST /v1/predict HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 411, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\applications.py", line 1199, in __call__
+    await self._native_telemetry(
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_asgi.py", line 429, in __call__
+    await app(
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\routing.py", line 697, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 2811, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 1330, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\routing.py", line 303, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 166, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 152, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 745, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 374, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\depot\TP10-api-rest-et-securite\tp10-api\api\brouillon.py", line 22, in predict
+    p = float(modele.predict_proba(X)[0, 1])
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\ensemble\_forest.py", line 945, in predict_proba
+    X = self._validate_X_predict(X)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\ensemble\_forest.py", line 615, in _validate_X_predict
+    X = validate_data(
+        ^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\utils\validation.py", line 3041, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\utils\validation.py", line 1038, in check_array
+    array = _asarray_with_order(array, order=order, dtype=dtype, xp=xp)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\sklearn\utils\_array_api.py", line 983, in _asarray_with_order
+    array = numpy.asarray(array, order=order, dtype=dtype)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\pandas\core\generic.py", line 1985, in __array__
+    arr = np.asarray(values, dtype=dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: could not convert string to float: 'abc'
+2026-12-23 09:24:10,783 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4}
+INFO:     127.0.0.1:57948 - "POST /v1/predict HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 411, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\applications.py", line 1199, in __call__
+    await self._native_telemetry(
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_asgi.py", line 429, in __call__
+    await app(
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\routing.py", line 697, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 2811, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 1330, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\routing.py", line 303, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 166, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 152, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 745, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\routing.py", line 374, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\depot\TP10-api-rest-et-securite\tp10-api\api\brouillon.py", line 21, in predict
+    X = pd.DataFrame([donnees])[["montant", "anciennete", "freq_24h", "nuit"]]
+        ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\pandas\core\frame.py", line 4336, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\pandas\core\indexes\base.py", line 6557, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+  File "C:\Users\amjad\Desktop\Mlops\venv-tp10\Lib\site-packages\pandas\core\indexes\base.py", line 6609, in _raise_if_missing
+    raise KeyError(f"{not_found} not in index")
+KeyError: "['nuit'] not in index"
+INFO:     127.0.0.1:50561 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:50565 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+2026-12-23 09:25:36,302 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:50668 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54089 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:50563 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52293 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52297 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54425 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54427 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54429 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54431 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+2026-12-23 09:25:53,566 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:62674 - "POST /v1/predict HTTP/1.1" 200 OK

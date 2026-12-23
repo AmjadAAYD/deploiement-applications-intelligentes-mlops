@@ -1,0 +1,205 @@
+INFO:     Loading environment from '.env'
+INFO:     Started server process [29944]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on https://127.0.0.1:8443 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49226 - "GET /health HTTP/1.1" 200 OK
+2026-12-23 09:22:49,610 INFO prediction id=3104dd92 version=1.0.0 proba=0.8899 duree_ms=145.5
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:49,636 INFO prediction id=810505cc version=1.0.0 proba=0.8899 duree_ms=20.7
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:49,658 INFO prediction id=e729fb3a version=1.0.0 proba=0.8899 duree_ms=19.0
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:49,682 INFO prediction id=a837ced0 version=1.0.0 proba=0.8899 duree_ms=18.3
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:49,706 INFO prediction id=f7918ff1 version=1.0.0 proba=0.8899 duree_ms=19.5
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:49,730 INFO prediction id=17a81694 version=1.0.0 proba=0.8899 duree_ms=19.7
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:49,755 INFO prediction id=08c30167 version=1.0.0 proba=0.8899 duree_ms=18.7
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:49,776 INFO prediction id=67d1d927 version=1.0.0 proba=0.8899 duree_ms=18.1
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:49,801 INFO prediction id=05d050fa version=1.0.0 proba=0.8899 duree_ms=20.7
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:49,828 INFO prediction id=078816ce version=1.0.0 proba=0.8899 duree_ms=18.9
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:49,851 INFO prediction id=ef53f9af version=1.0.0 proba=0.8899 duree_ms=18.9
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:49,873 INFO prediction id=3d4405f0 version=1.0.0 proba=0.8899 duree_ms=17.7
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:49,898 INFO prediction id=528e546d version=1.0.0 proba=0.8899 duree_ms=19.5
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:49,923 INFO prediction id=36ed77d1 version=1.0.0 proba=0.8899 duree_ms=20.4
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:49,947 INFO prediction id=29bfea21 version=1.0.0 proba=0.8899 duree_ms=18.9
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:49,973 INFO prediction id=6fa429b1 version=1.0.0 proba=0.8899 duree_ms=20.2
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:49,994 INFO prediction id=926dac41 version=1.0.0 proba=0.8899 duree_ms=20.2
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,025 INFO prediction id=5df0a7e5 version=1.0.0 proba=0.8899 duree_ms=21.0
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,050 INFO prediction id=fe2ab0aa version=1.0.0 proba=0.8899 duree_ms=19.7
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,072 INFO prediction id=ca24fe45 version=1.0.0 proba=0.8899 duree_ms=17.6
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,091 INFO prediction id=952512ad version=1.0.0 proba=0.8899 duree_ms=18.6
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,116 INFO prediction id=c6bbecec version=1.0.0 proba=0.8899 duree_ms=18.6
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,139 INFO prediction id=71813e70 version=1.0.0 proba=0.8899 duree_ms=18.7
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,170 INFO prediction id=afc7ccdb version=1.0.0 proba=0.8899 duree_ms=24.8
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,193 INFO prediction id=37420a58 version=1.0.0 proba=0.8899 duree_ms=18.0
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,216 INFO prediction id=ea29fa2c version=1.0.0 proba=0.8899 duree_ms=17.7
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,239 INFO prediction id=d76ea69d version=1.0.0 proba=0.8899 duree_ms=18.6
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,262 INFO prediction id=43792dae version=1.0.0 proba=0.8899 duree_ms=18.8
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,284 INFO prediction id=7b809957 version=1.0.0 proba=0.8899 duree_ms=17.6
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,308 INFO prediction id=0a12367a version=1.0.0 proba=0.8899 duree_ms=18.4
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,331 INFO prediction id=0ad14288 version=1.0.0 proba=0.8899 duree_ms=18.2
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,354 INFO prediction id=765e5199 version=1.0.0 proba=0.8899 duree_ms=17.9
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,373 INFO prediction id=06233352 version=1.0.0 proba=0.8899 duree_ms=17.9
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,396 INFO prediction id=e8b38398 version=1.0.0 proba=0.8899 duree_ms=17.6
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,422 INFO prediction id=efa0b76a version=1.0.0 proba=0.8899 duree_ms=19.4
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,445 INFO prediction id=74845e70 version=1.0.0 proba=0.8899 duree_ms=18.5
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,469 INFO prediction id=448a78b8 version=1.0.0 proba=0.8899 duree_ms=18.0
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,492 INFO prediction id=c836a522 version=1.0.0 proba=0.8899 duree_ms=19.3
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,513 INFO prediction id=6b568c59 version=1.0.0 proba=0.8899 duree_ms=17.6
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,535 INFO prediction id=bd7e6494 version=1.0.0 proba=0.8899 duree_ms=17.6
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,558 INFO prediction id=5678cf8a version=1.0.0 proba=0.8899 duree_ms=18.3
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,581 INFO prediction id=bf967224 version=1.0.0 proba=0.8899 duree_ms=18.1
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,605 INFO prediction id=f5abe484 version=1.0.0 proba=0.8899 duree_ms=19.3
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,629 INFO prediction id=a8cf6d28 version=1.0.0 proba=0.8899 duree_ms=19.8
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,646 INFO prediction id=0c093cd6 version=1.0.0 proba=0.8899 duree_ms=17.9
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,674 INFO prediction id=56cc6064 version=1.0.0 proba=0.8899 duree_ms=19.0
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,697 INFO prediction id=96a8def1 version=1.0.0 proba=0.8899 duree_ms=19.3
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,721 INFO prediction id=b05e136d version=1.0.0 proba=0.8899 duree_ms=18.0
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,745 INFO prediction id=bdd3fb97 version=1.0.0 proba=0.8899 duree_ms=18.6
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,769 INFO prediction id=1c8c5f04 version=1.0.0 proba=0.8899 duree_ms=19.3
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,792 INFO prediction id=c23c283a version=1.0.0 proba=0.8899 duree_ms=18.1
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,814 INFO prediction id=5e195f46 version=1.0.0 proba=0.8899 duree_ms=18.2
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,837 INFO prediction id=6368ae78 version=1.0.0 proba=0.8899 duree_ms=18.7
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,858 INFO prediction id=795e4490 version=1.0.0 proba=0.8899 duree_ms=17.8
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,883 INFO prediction id=872a6168 version=1.0.0 proba=0.8899 duree_ms=18.5
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,904 INFO prediction id=9ee4b3cb version=1.0.0 proba=0.8899 duree_ms=18.4
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,928 INFO prediction id=c6c2384a version=1.0.0 proba=0.8899 duree_ms=18.1
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,951 INFO prediction id=579a0aab version=1.0.0 proba=0.8899 duree_ms=17.8
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,969 INFO prediction id=d9f837a3 version=1.0.0 proba=0.8899 duree_ms=19.0
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 09:22:50,997 INFO prediction id=3fd3a3da version=1.0.0 proba=0.8899 duree_ms=18.3
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54648 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:54651 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:53572 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:49677 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54841 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:50712 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52741 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52743 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52745 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52747 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52749 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52751 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:61768 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:61770 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:64285 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:64452 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:64454 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:65430 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:57951 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:57953 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:57955 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:57957 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:57959 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:57961 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Entity
+2026-12-23 09:25:42,144 INFO prediction id=6aafa3fb version=1.0.0 proba=0.8899 duree_ms=27.3
+INFO:     127.0.0.1:52296 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62677 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:62679 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:62681 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:62683 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:62685 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:62687 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:64630 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58278 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:55941 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:55943 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63663 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:50669 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58056 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:61622 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
