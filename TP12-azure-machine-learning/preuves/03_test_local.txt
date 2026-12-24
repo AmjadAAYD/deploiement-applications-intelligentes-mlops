@@ -1,0 +1,2 @@
+> python src/pipeline_azure.py --data data/transactions.csv
+F1 = 0.8636

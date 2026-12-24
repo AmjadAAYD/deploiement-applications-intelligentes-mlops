@@ -1,0 +1,18 @@
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml data create -n transactions -v 1 --type uri_file --path data/transac
+tions.csv -o table
+Name          Version  Type      Created
+------------  -------  --------  --------------------------------
+transactions  1        uri_file  2026-12-24T18:59:58.018765+00:00
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml environment create -f env.yml -o table
+Name        Version  Image
+----------  -------  --------------------------------------------------
+sklearn-tp  1        mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu20.04
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml data list -o table
+Name          Version  Type      Created
+------------  -------  --------  --------------------------------
+transactions  1        uri_file  2026-12-24T18:59:58.018765+00:00
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml environment list -o table
+Name        Version  Image
+----------  -------  --------------------------------------------------
+sklearn-tp  1        mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu20.04
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure>

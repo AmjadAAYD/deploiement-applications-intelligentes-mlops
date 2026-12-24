@@ -1,0 +1,19 @@
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml online-endpoint create -f endpoint.yml -o table
+Name                State      Traffic  ScoringUri
+------------------  ---------  -------  --------------------------------------------------------
+endpoint-fraude-tp  Succeeded  {}       http://127.0.0.1:8800/endpoints/endpoint-fraude-tp/score
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> Measure-Command { amlocal ml online-deployment create -f deploy-bleu.yml --all-
+traffic -o none } | Select-Object -ExpandProperty TotalSeconds
+Déploiement « bleu » : téléchargement du modèle et démarrage des instances…
+22.4355965
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml online-deployment list --endpoint endpoint-fraude-tp -o table
+Name  Endpoint            Model                       Instances  State
+----  ------------------  --------------------------  ---------  ---------
+bleu  endpoint-fraude-tp  azureml:detection-fraude:1  1          Succeeded
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml online-endpoint show -n endpoint-fraude-tp --query traffic
+{
+  "bleu": 100
+}
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml online-endpoint show -n endpoint-fraude-tp --query scoring_uri
+"http://127.0.0.1:8800/endpoints/endpoint-fraude-tp/score"
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure>

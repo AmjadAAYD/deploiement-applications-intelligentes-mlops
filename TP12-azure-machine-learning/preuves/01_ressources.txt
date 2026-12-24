@@ -1,0 +1,41 @@
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal group create -n rg-tp-mlops -l westeurope -o table
+Name         Location    Status
+-----------  ----------  ---------
+rg-tp-mlops  westeurope  Succeeded
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml workspace create -n mlw-tp -g rg-tp-mlops -o table
+Création de l'espace de travail (stockage, registre et serveur MLflow)…
+Name    Location    ResourceGroup  State
+------  ----------  -------------  ---------
+mlw-tp  westeurope  rg-tp-mlops    Succeeded
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml compute create -n cluster-cpu --type AmlCompute --min-instances 0 --
+max-instances 2 --size Standard_DS3_v2 -w mlw-tp -g rg-tp-mlops
+{
+  "creation_context": {
+    "created_at": "2026-12-24T18:59:51.548141+00:00"
+  },
+  "current_node_count": 0,
+  "id": "/subscriptions/4c3f48e2-856f-4790-a495-f21543140a9d/resourceGroups/rg-tp-mlops/workspaces/mlw-tp/computes/cluster-cpu",
+
+  "idle_time_before_scale_down": 120,
+  "location": "westeurope",
+  "max_instances": 2,
+  "min_instances": 0,
+  "name": "cluster-cpu",
+  "nodes": {
+    "busy": 0,
+    "idle": 0,
+    "starting": 0
+  },
+  "prix_simule_usd_par_heure_et_noeud": 0.272,
+  "provisioning_state": "Succeeded",
+  "size": "Standard_DS3_v2",
+  "tier": "dedicated",
+  "type": "amlcompute"
+}
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal configure --defaults workspace=mlw-tp group=rg-tp-mlops
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml compute list -o table
+Name         Type        Size             Min  Max  Nodes  State
+-----------  ----------  ---------------  ---  ---  -----  ---------
+cluster-cpu  amlcompute  Standard_DS3_v2  0    2    0      Succeeded
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml compute list-nodes -n cluster-cpu -o table
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure>

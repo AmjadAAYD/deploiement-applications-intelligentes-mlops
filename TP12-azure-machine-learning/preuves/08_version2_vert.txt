@@ -1,0 +1,26 @@
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml job create -f job.yml --set inputs.max_depth=8 --stream | Select-Str
+ing 'F1 =|Completed|Failed'
+
+F1 = 0.8594
+[19:02:38] Completed — terminé
+[plateforme] statut final : Completed
+
+
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> $JOB2 = amlocal ml job list --query "[0].name" -o tsv
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml model create -n detection-fraude --type mlflow_model --path "azureml
+://jobs/$JOB2/outputs/artifacts/model" -o none
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml model list -n detection-fraude -o table
+Name              Version  Type          Job
+----------------  -------  ------------  ----------------------
+detection-fraude  1        mlflow_model  doux_safran_8gleuxyy
+detection-fraude  2        mlflow_model  subtil_faucon_ahgjqd84
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> (Get-Content deploy-bleu.yml) -replace 'name: bleu', 'name: vert' -replace 'det
+ection-fraude:1', 'detection-fraude:2' | Set-Content -Encoding ascii deploy-vert.yml
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml online-deployment create -f deploy-vert.yml -o none
+Déploiement « vert » : téléchargement du modèle et démarrage des instances…
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml online-endpoint show -n endpoint-fraude-tp --query traffic
+{
+  "bleu": 100,
+  "vert": 0
+}
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure>

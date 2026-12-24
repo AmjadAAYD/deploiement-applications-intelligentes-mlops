@@ -1,0 +1,20 @@
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml compute create -n cluster-chaud --type AmlCompute --min-instances 1
+--max-instances 2 --size Standard_DS3_v2 -o none
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> Start-Sleep 60
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml compute list -o table
+Name           Type        Size             Min  Max  Nodes  State
+-------------  ----------  ---------------  ---  ---  -----  ---------
+cluster-cpu    amlcompute  Standard_DS3_v2  0    2    0      Succeeded
+cluster-chaud  amlcompute  Standard_DS3_v2  1    2    1      Succeeded
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal costs --query "par_ressource[?type=='noeud'].{ressource:ressource, prix
+_h:prix, heures:heures, cout_usd:cout, active:active}" -o table
+Ressource      Prix_h  Heures               Cout_usd              Active
+-------------  ------  -------------------  --------------------  ------
+cluster-cpu    0.272   0.07607541541258495  0.020692512992223105  False
+cluster-chaud  0.272   0.01687309702237447  0.004589482390085857  True
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml compute delete -n cluster-chaud --yes
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml compute list -o table
+Name         Type        Size             Min  Max  Nodes  State
+-----------  ----------  ---------------  ---  ---  -----  ---------
+cluster-cpu  amlcompute  Standard_DS3_v2  0    2    0      Succeeded
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure>

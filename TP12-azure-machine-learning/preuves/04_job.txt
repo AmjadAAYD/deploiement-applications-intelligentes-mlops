@@ -1,0 +1,39 @@
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml job create -f job.yml --stream | Select-String '^\[|F1 =|statut|RunI
+d'
+
+RunId: doux_safran_8gleuxyy
+[19:00:04] Queued — job accepté, en attente d'un nœud de « cluster-cpu »
+[19:00:04] Starting — allocation d'un nouveau nœud Standard_DS3_v2 (? 8 s ici, plusieurs minutes dans le cloud)
+[19:00:12] Preparing — nœud 1 attribué ; préparation de l'environnement
+[plateforme] job doux_safran_8gleuxyy — exécution process — calcul cluster-cpu
+[environnement] exécution locale (processus) : on utilise l'interpréteur
+C:\Users\amjad\Desktop\Mlops\TP12\amlocal-studio\.venv\Scripts\python.exe (Python 3.11)
+[environnement] ok : scikit-learn 1.5.2
+[environnement] ok : pandas 2.2.3
+[environnement] ok : mlflow 3.15.0
+[environnement] azureml-mlflow : ignoré (sert seulement à relier MLflow au cloud)
+[19:00:20] Running — exécution de la commande
+[plateforme] commande : C:\Users\amjad\Desktop\Mlops\TP12\amlocal-studio\.venv\Scripts\python.exe
+C:\Users\amjad\Desktop\Mlops\TP12\amlocal-studio\.venv\Lib\site-packages\amlocal\lanceur.py pipeline_azure.py --data
+C:\Users\amjad\.amlocal\workspaces\rg-tp-mlops\mlw-tp\datastore\transactions\1\transactions.csv --n_estimators 300 --max_depth
+12
+F1 = 0.8636
+[19:01:02] Finalizing — envoi des sorties
+[19:01:02] Completed — terminé
+[plateforme] statut final : Completed
+RunId: doux_safran_8gleuxyy
+
+
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml job list -o table | Select-Object -First 5
+Name                  Status     Experiment             Compute              Created
+--------------------  ---------  ---------------------  -------------------  --------------------------------
+doux_safran_8gleuxyy  Completed  tp12-detection-fraude  azureml:cluster-cpu  2026-12-24T19:00:04.276386+00:00
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> $JOB = amlocal ml job list --query "[0].name" -o tsv
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml job show -n $JOB --query "{nom:name, statut:status, donnees:inputs.d
+onnees.path, env:environment, calcul:compute}" -o yaml
+nom: doux_safran_8gleuxyy
+statut: Completed
+donnees: azureml:transactions:1
+env: azureml:sklearn-tp:1
+calcul: azureml:cluster-cpu
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure>

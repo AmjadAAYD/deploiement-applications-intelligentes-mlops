@@ -8,6 +8,7 @@
 
 # Les empreintes DVC et SHA-256 portent sur ces octets exacts : pas de conversion de fin de ligne
 TP0[127]*/data/transactions.csv -text
+TP12*/data/transactions.csv -text
 TP-synthese-projet-medicaments/data/brut/medicaments.csv -text
 
 TP04-versioning-donnees-dvc/dvcstore/** -text

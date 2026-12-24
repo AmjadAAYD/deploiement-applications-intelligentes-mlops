@@ -1,0 +1,21 @@
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml online-endpoint delete -n endpoint-fraude-tp --yes
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal group delete -n rg-tp-mlops --yes --no-wait
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> Start-Sleep 15
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal group list -o table
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal group exists -n rg-tp-mlops
+false
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal costs --query "par_ressource[].{ressource:ressource, heures:heures, cou
+t_usd:cout, active:active}" -o table
+Ressource                Heures                Cout_usd               Active
+-----------------------  --------------------  ---------------------  ------
+cluster-cpu              0.07607541541258495   0.020692512992223105   False
+endpoint-fraude-tp/bleu  0.07001988053321838   0.0190454075050354     False
+endpoint-fraude-tp/vert  0.04710453430811564   0.012812433331807455   False
+cluster-chaud            0.017077854408158195  0.00464517639901903    False
+mlw-tp                   0.0951588660478592    0.0006661120623350144  False
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal costs --query "{total:total, par_heure:par_heure, par_mois:par_mois_pro
+jete, credit:credit_restant}" -o table
+Total   Par_heure  Par_mois  Credit
+------  ---------  --------  -------
+0.0579  0          0         99.9421
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure>

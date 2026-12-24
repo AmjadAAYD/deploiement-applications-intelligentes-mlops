@@ -1,0 +1,13 @@
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> $JOB = amlocal ml job list --query "[0].name" -o tsv
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> $JOB
+doux_safran_8gleuxyy
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml model create -n detection-fraude --type mlflow_model --path "azureml
+://jobs/$JOB/outputs/artifacts/model" -o table
+Name              Version  Type          Job
+----------------  -------  ------------  ---
+detection-fraude  1        mlflow_model
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml model list -o table
+Name              Version  Type          Job
+----------------  -------  ------------  --------------------
+detection-fraude  1        mlflow_model  doux_safran_8gleuxyy
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure>

@@ -1,0 +1,31 @@
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> Get-Content requete.json
+{"input_data": {"columns": ["montant", "anciennete", "freq_24h", "nuit"],
+                "data": [[8500.0, 3, 9, 1]]}}
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml online-endpoint invoke -n endpoint-fraude-tp -r requete.json
+[1]
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> $CLE = amlocal ml online-endpoint get-credentials -n endpoint-fraude-tp -o tsv
+--query primaryKey
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> $URI = amlocal ml online-endpoint show -n endpoint-fraude-tp --query scoring_ur
+i -o tsv
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> curl.exe -s -i -X POST $URI -H 'Content-Type: application/json' -H "Authorizati
+on: Bearer $CLE" -d '@requete.json'
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.11.9
+Date: Thu, 24 Dec 2026 19:01:49 GMT
+azureml-model-deployment: bleu
+Content-Type: application/json
+Content-Length: 3
+Connection: close
+
+[1]
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> curl.exe -s -i -X POST $URI -H 'Content-Type: application/json' -H 'Authorizati
+on: Bearer mauvaise-cle' -d '@requete.json'
+HTTP/1.1 401 UNAUTHORIZED
+Server: Werkzeug/3.1.9 Python/3.11.9
+Date: Thu, 24 Dec 2026 19:01:49 GMT
+Content-Type: application/json
+Content-Length: 83
+Connection: close
+
+{"message": "Clé absente ou invalide : en-tête « Authorization: Bearer CLE »."}
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure>

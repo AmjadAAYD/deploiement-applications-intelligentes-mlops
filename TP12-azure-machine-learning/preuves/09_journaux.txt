@@ -1,0 +1,33 @@
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml online-deployment get-logs -n bleu --endpoint endpoint-fraude-tp --l
+ines 30
+INFO:     127.0.0.1:54765 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54767 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54769 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54771 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54773 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54775 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54777 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54779 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54781 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54783 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54785 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54787 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54789 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54791 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54793 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54795 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54797 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54799 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54801 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54803 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54805 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54807 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54809 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54811 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54813 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54815 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54817 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54819 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54821 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54823 - "POST /invocations HTTP/1.1" 200 OK
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure>

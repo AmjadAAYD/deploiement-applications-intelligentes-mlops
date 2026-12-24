@@ -1,0 +1,22 @@
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml compute list -o table
+Name         Type        Size             Min  Max  Nodes  State
+-----------  ----------  ---------------  ---  ---  -----  ---------
+cluster-cpu  amlcompute  Standard_DS3_v2  0    2    1      Succeeded
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml compute list-nodes -n cluster-cpu -o table
+NodeId  State  Job  Since
+------  -----  ---  --------------------------------
+1       idle        2026-12-24T19:02:38.534462+00:00
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal costs --query "par_ressource[].{ressource:ressource, taille:taille, pri
+x_h:prix, heures:heures, cout_usd:cout, active:active}" -o table
+Ressource                Taille           Prix_h  Heures                Cout_usd               Active
+-----------------------  ---------------  ------  --------------------  ---------------------  ------
+cluster-cpu              Standard_DS3_v2  0.272   0.06974835654099783   0.018971552979151412   True
+endpoint-fraude-tp/bleu  Standard_DS3_v2  0.272   0.048956029878722294  0.013316040127012464   True
+endpoint-fraude-tp/vert  Standard_DS3_v2  0.272   0.025946802298227947  0.007057530225118003   True
+mlw-tp                   -                0.007   0.07367866469754113   0.0005157506528827879  True
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal costs --query "{total:total, par_heure:par_heure, par_mois:par_mois_pro
+jete, credit:credit_restant}" -o table
+Total  Par_heure  Par_mois  Credit
+-----  ---------  --------  ------
+0.04   0.823      600.79    99.96
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure>

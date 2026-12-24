@@ -1,0 +1,24 @@
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> $CLE = amlocal ml online-endpoint get-credentials -n endpoint-fraude-tp -o tsv
+--query primaryKey
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> $URI = amlocal ml online-endpoint show -n endpoint-fraude-tp --query scoring_ur
+i -o tsv
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> Start-Sleep 5
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> Measure-Command { amlocal ml online-endpoint update -n endpoint-fraude-tp --tra
+ffic 'bleu=100 vert=0' -o none } | Select-Object -ExpandProperty TotalSeconds
+0.7000952
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml online-endpoint show -n endpoint-fraude-tp --query traffic
+{
+  "bleu": 100,
+  "vert": 0
+}
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> python src/repartition.py --uri $URI --cle $CLE -n 200
+requetes    : 200
+deploiement : bleu 200 (100.0 %)
+codes HTTP  : {200: 200}  reponses : {'[1]': 200}
+latence     : moyenne 38.8 ms, mediane 32.8 ms, p95 69.0 ms
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal ml online-deployment list --endpoint endpoint-fraude-tp -o table
+Name  Endpoint            Model                       Instances  State
+----  ------------------  --------------------------  ---------  ---------
+bleu  endpoint-fraude-tp  azureml:detection-fraude:1  1          Succeeded
+vert  endpoint-fraude-tp  azureml:detection-fraude:2  1          Succeeded
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure>

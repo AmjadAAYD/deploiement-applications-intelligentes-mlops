@@ -1,0 +1,22 @@
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal diagnostic
+Python       : 3.11.9 (C:\Users\amjad\Desktop\Mlops\TP12\amlocal-studio\.venv\Scripts\python.exe)
+mlflow       : 3.15.0
+scikit-learn : 1.5.2
+pandas       : 2.2.3
+flask        : 3.1.3
+pyyaml       : 6.0.5
+jmespath     : 1.1.0
+requests     : 2.34.2
+Docker       : Docker est installé mais le service ne répond pas (lancez Docker Desktop ou dockerd)  (facultatif : seulement pou
+r l'exécution docker)
+Données      : C:\Users\amjad\.amlocal
+Plateforme   : démarrée sur http://127.0.0.1:8800
+
+Installation correcte.
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal login -o none
+Connexion locale : aucun compte, aucune carte bancaire. Les coûts affichés sont simulés.
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure> amlocal account show --query "{abonnement:name, id:id}" -o table
+Abonnement                  Id
+--------------------------  ------------------------------------
+Abonnement local (gratuit)  4c3f48e2-856f-4790-a495-f21543140a9d
+PS C:\Users\amjad\Desktop\Mlops\TP12\tp12-azure>

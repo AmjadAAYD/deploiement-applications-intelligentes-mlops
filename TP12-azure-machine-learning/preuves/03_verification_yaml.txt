@@ -1,0 +1,7 @@
+> python src/verifier_yaml.py      (azure-ai-ml 1.36.0)
+compute.yml      OK      AmlCompute  name=cluster-cpu
+env.yml          OK      Environment  name=sklearn-tp
+job.yml          OK      Command  name=None
+endpoint.yml     OK      ManagedOnlineEndpoint  name=endpoint-fraude-tp
+deploy-bleu.yml  OK      ManagedOnlineDeployment  name=bleu
+deploy-vert.yml  OK      ManagedOnlineDeployment  name=vert
