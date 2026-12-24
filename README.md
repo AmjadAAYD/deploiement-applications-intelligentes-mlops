@@ -1,6 +1,6 @@
 # Déploiement d'applications intelligentes (MLOps)
 
-Ce dépôt contient mes travaux pratiques (**TP01 à TP11**) et le **projet de synthèse** du module **Déploiement d'applications intelligentes (MLOps)**, faits en travail individuel en 5e année **Ingénierie des Applications et Science des Données (5IASD1)** à l'**EMSI Rabat**.
+Ce dépôt contient mes travaux pratiques (**TP01 à TP12**) et le **projet de synthèse** du module **Déploiement d'applications intelligentes (MLOps)**, faits en travail individuel en 5e année **Ingénierie des Applications et Science des Données (5IASD1)** à l'**EMSI Rabat**.
 
 - **Étudiant** : Amjad AAYD
 - **Filière / Groupe** : 5IASD1, EMSI Rabat
@@ -16,6 +16,7 @@ Presque tous les TP utilisent le même cas : la **détection de fraude sur des t
 1. **Bases et traçabilité (TP01 à TP04 et synthèse)** : MLflow Tracking et Registry, DVC, PowerShell, pipeline en trois étapes avec garde-fou, défis performance et coût métier, signature et alias de modèles, versions de données et expériences avec DVC.
 2. **AutoML, low-code et orchestration (TP05 à TP07)** : FLAML, Orange et KNIME, puis H2O-3 et FLAML servis par MLflow (latence, panne provoquée), et enfin réentraînement planifié avec Prefect et surveillance avec Node-RED.
 3. **Explicabilité, conteneurs et API (TP08 à TP11)** : SHAP, LIME, PDP/ICE, EBM, Fairlearn, Orange Explain et H2O, Docker et Kubernetes (`kind`), API FastAPI sécurisée (8 attaques, 8 protections), et trois clients : **Flask**, **Django** et **React Native / Android**.
+4. **Cloud managé (TP12)** : la même chaîne avec les commandes d'Azure Machine Learning (données et environnement versionnés, job YAML, registre, endpoint, bascule bleu/vert, coût), exécutée sur la plateforme locale `amlocal` fournie avec le sujet, sans abonnement Azure.
 
 ```mermaid
 flowchart LR
@@ -26,6 +27,7 @@ flowchart LR
     R --> K["Docker & Kubernetes kind (TP09)"]
     K --> A["API REST FastAPI Sécurisée (TP10)"]
     A --> C["Clients Flask, Django & React Native (TP11)"]
+    R --> Z["Azure ML : job, endpoint, bleu/vert (TP12)"]
 ```
 
 ---
@@ -48,6 +50,7 @@ Dans chaque dossier : le code, les données légères, les captures (`captures/`
 | **TP09** | [`TP09-docker-et-kubernetes`](./TP09-docker-et-kubernetes) | Conteneurisation Docker et déploiement Kubernetes (`kind`) | Cache `1,71 s` vs `226 s`, auto-réparation 4 pods, `0` erreur en rollout/rollback | [Markdown](./TP09-docker-et-kubernetes/README.md) · [PDF](./TP09-docker-et-kubernetes/Compte_Rendu_TP09_Amjad_AAYD.pdf) |
 | **TP10** | [`TP10-api-rest-et-securite`](./TP10-api-rest-et-securite) | API REST FastAPI, tests Pytest, benchmarks et audit de sécurité | 5/5 tests, `44 req/s` (`--workers 2`), 8 attaques bloquées sur 8 | [Markdown](./TP10-api-rest-et-securite/README.md) · [PDF](./TP10-api-rest-et-securite/Compte_Rendu_TP10_Amjad_AAYD.pdf) |
 | **TP11** | [`TP11-applications-web-et-mobile`](./TP11-applications-web-et-mobile) | Clients Web (Flask, Django) et Mobile (React Native / Expo, Android) | Score `0,8899` identique sur 3 clients, plan de tests 8/8, émulateur `10.0.2.2` | [Markdown](./TP11-applications-web-et-mobile/README.md) · [PDF](./TP11-applications-web-et-mobile/Compte_Rendu_TP11_Amjad_AAYD.pdf) |
+| **TP12** | [`TP12-azure-machine-learning`](./TP12-azure-machine-learning) | Azure Machine Learning sur la plateforme locale `amlocal` (job YAML, registre, endpoint, bleu/vert, coûts simulés) | `F1 = 0,8636`, trafic 90/10 mesuré sur 200 requêtes (186 / 14), retour arrière en `0,70 s`, coût simulé `0,0579 $`, tout supprimé | [Markdown](./TP12-azure-machine-learning/README.md) · [PDF](./TP12-azure-machine-learning/Compte_Rendu_TP12_Amjad_AAYD.pdf) |
 
 ---
 
@@ -60,7 +63,7 @@ Quelques règles suivies dans ce dépôt :
 - **Pas de gros binaires** : `model.pkl` et `model.skops` ne sont pas versionnés, les scripts les recréent à partir des CSV (`data/transactions.csv`, `data/brut/medicaments.csv`). Exceptions : les workflows demandés par le TP05 (`fraude-tp5.ows`, `tp5-fraude.knwf`) et le TP08 (`explication-tp8.ows`).
 - **Modèle non versionné** : [`outils/generer_modele.py`](./outils/generer_modele.py) recrée la forêt de référence attendue par les TP08 à TP11.
 - **Historique** : les TP ont été faits dans un dépôt de travail séparé, puis regroupés ici. L'historique Git de ce dépôt a été remis à plat le 23/12/2026, donc les dates de commit ne sont pas les dates des TP. Les commits cités dans les comptes rendus (`77db991`, `8dc03eb`, `0e3b3f8`) sont ceux du dépôt de travail.
-- **Installation** : chaque TP a son `requirements.txt` (dans `fraude-api/`, `tp10-api/` et `api/` pour les TP09 à TP11), avec les versions utilisées. Python 3.12.
+- **Installation** : chaque TP a son `requirements.txt` (dans `fraude-api/`, `tp10-api/` et `api/` pour les TP09 à TP11), avec les versions utilisées. Python 3.12, sauf le TP12 en Python 3.11 (version demandée dans `conda.yml`).
 - **Relances du 23/12/2026** : plusieurs étapes ont été rejouées ce jour-là. Leurs captures et journaux portent la mention « relance ». Les messages d'information de MLflow sont retirés de deux journaux (TP06 et TP08).
 - **Captures** : elles sont dans `captures/` et reprises dans les `README.md` et les PDF.
 
@@ -70,11 +73,12 @@ Quelques règles suivies dans ce dépôt :
 
 ### 1. Prérequis généraux
 
-- **Python 3.12** avec `venv` et `pip`
+- **Python 3.12** avec `venv` et `pip` (Python 3.11 pour le TP12)
 - **Git** et **DVC** (`pip install dvc`) pour les TP01, TP04 et TP07
 - **Docker Desktop** et **kind / kubectl** pour les TP09, TP10 et TP11
 - **Java 17** pour H2O-3 (TP06 et TP08)
 - **Node.js 20+** pour Node-RED (TP07) et l'application mobile Expo / React Native (TP11)
+- **`amlocal`**, la plateforme fournie par le professeur, pour le TP12 (elle n'est pas copiée dans ce dépôt)
 
 ### 2. Créer un environnement virtuel Python (Windows PowerShell)
 
@@ -119,6 +123,6 @@ Chaque dossier dispose dans son propre `README.md` des commandes exactes d'insta
 
 Points à connaître pour relire ou relancer les TP :
 
-- Les questions des sujets TP01 à TP11 et du projet de synthèse ont toutes une réponse dans le `README.md` du dossier et dans le PDF.
+- Les questions des sujets TP01 à TP12 et du projet de synthèse ont toutes une réponse dans le `README.md` du dossier et dans le PDF.
 - Aucun certificat privé, aucune base locale et aucun fichier temporaire n'est versionné.
 - Le même dossier test sert du modèle local jusqu'aux clients Flask, Django et Android. **Mme Benali** : `montant=1800`, `anciennete=30`, `freq_24h=4`, `nuit=1` -> **`0,8899`**. Le TP08 utilise les données v2 (montants x 1,30) : à 1 800 MAD elle y obtient `0,6738`, et à 2 340 MAD on retrouve `0,8899`.
